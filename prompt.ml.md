@@ -73,6 +73,13 @@ function escape(input) {
 ### Background Info
 
 ## [Level 2]
+Level 2 introduces an interesting filter: *all open parenthesis and equal signs are blocked*.  
+The magic of this level is once again in SVG. This time not only because it is useful to shorten the attack vector 
+but also due to its nature since SVG is an XML-based feature.  
+What this means is that if we put entities inside an SVG script then they will be parsed.  
+
+Therefore, to bypass the filter, the solution is to call `prompt(1)` with the open parenthesis char `(` encoded, i.e. `&#x28` or even shorter `&#40`.
+
 
 ### Code
 ```javascript
@@ -85,6 +92,17 @@ function escape(input) {
 }
 ```
 ### Solutions
+FF and MSIE shortest solution (**29 chars**):
+```
+<svg><script>prompt&#40;1)<b>
+```
+
+The previous vector does not work in Chrome because it requires the script closing tag.  
+The shortest solution is (**35 chars**):
+```
+<svg><script>prompt&#40;1)</script>
+```
+
 
 ### Background Info
 
