@@ -3,9 +3,23 @@
 
 ## Level 1
 
+Level 1 is a basic warm-up that requires the user to simply inject active HTML executing `prompt(1)`. The magic is however hidden in the length of the submission. While most browsers allow to execute `prompt(1)` using 24 characters, some do allow for siginifcantly less using a trick.
+
 ### Code
 
+```
+function escape(input) {
+    // warm up
+    // script should be executed without user interaction
+    return '<input type="text" value="' + input + '">';
+}
+```
+
 ### Solutions
+
+```
+Not public yet. Once the challenge stopped. (I can also make the repo private if necessary)
+```
 
 ### Background Info
 
