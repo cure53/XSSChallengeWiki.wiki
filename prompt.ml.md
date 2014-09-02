@@ -3,7 +3,7 @@
 
 ## Level 1
 
-Level 1 is a basic warm-up that requires the user to simply inject active HTML executing `prompt(1)`. The magic is however hidden in the length of the submission. While most browsers allow to execute `prompt(1)` using 24 characters, some do allow for siginifcantly less using a trick.
+Level 1 is a basic warm-up that requires the user to simply inject active HTML executing `prompt(1)`. The magic is however hidden in the length of the submission. While most browsers allow to execute `prompt(1)` using 24 characters, some do allow for significantly less using an interesting trick on MSIE.
 
 ### Code
 
@@ -25,7 +25,7 @@ SVG is always good for a short and crisp attack vector. This one works with **24
 ```
 "onresize=prompt(1)>
 ```
-Not too wellknown however is, that MSIE, once loaded in IE10 document mode, fires resize-events for almost anything in the markup tree. This allows for another shortening, down to **20 characters**.
+Not too well-known is however, that MSIE, once loaded in IE10 document mode, fires *resize*-events for almost anything in the markup tree. This allows for another shortening, down to **20 characters**.
 
 ### Background Info
 
