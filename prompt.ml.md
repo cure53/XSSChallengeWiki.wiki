@@ -116,7 +116,9 @@ function escape(input) {
 
     // comment the input to avoid script execution
     return '<!-- ' + input + ' -->';
-}```
+}
+```
+
 ### Solutions
 
 ### Background Info
