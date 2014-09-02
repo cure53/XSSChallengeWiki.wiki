@@ -46,6 +46,11 @@ The *resize*-event is special on MSIE 10 and older - but not on MSIE 11. What ma
 Info: http://msdn.microsoft.com/en-us/library/ie/ms536959%28v=vs.85%29.aspx
 
 ## [Level 1]
+Level 1 requires to bypass a simple stripping mechanism from ExtJS library.  
+The simple regex can be bypassed merely removing the trailing `>` character.
+Furthermore, to force the browser to render the attack vector, it is required a trailing space or a line break.  
+The shortest solution is **22 characters** length and is valid for all browsers.
+
 
 ### Code
 ```javascript
@@ -60,6 +65,10 @@ function escape(input) {
 ```
 
 ### Solutions
+```
+<svg/onload=prompt(1) 
+```
+
 
 ### Background Info
 
