@@ -223,6 +223,31 @@ function escape(input) {
 
 ## [Level 8]
 
+There are two challenges associated with level 8, the first is to use a valid javaScript line separator and the second associated with finding an alternative way to comment. As you may notice from the code that \r\n is being filtered out. However, the following chars are also treated as a valid line separators in javaScript. 
+
+**Line Separator - \u2028**
+
+**Paragraph Separator - \u2029**
+
+Injecting Line Separator returns the following output:
+```
+<script>
+// console.log(”
+prompt(1)”);
+</script>
+```
+
+The next challenge is to comment out ") associated with prompt(1) so that the javaScript could be executed. However, we "/" and "<" are being filtered out.
+According to the following spec - http://javascript.spec.whatwg.org/#comment-syntax, –> could also be used for commenting and this solves the second problem too. This forms the following syntax which indeed solves the challenge:
+
+```
+<script>
+// console.log(”
+prompt(1)
+–>”);
+</script>
+```
+
 ### Code
 ```javascript
 function escape(input) {
@@ -238,6 +263,10 @@ function escape(input) {
 ```
 
 ### Solutions
+
+```
+\u2028prompt(1)\u2028–>
+```
 
 ### Background Info
 
