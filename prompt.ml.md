@@ -1,6 +1,21 @@
 # prompt.ml
 16-Level XSS Challenge held in summer 2014 (+1 Hidden Level)
 
+
+## Rules
+* Call `prompt(1)` to win! 
+* Run the payload without user interaction
+* The payload must renders in at least one of these browsers:
+
+  - Chrome (Latest version)
+  - Firefox (Latest version)
+  - Internet Explorer 10
+
+* The shorter the payload and better is!
+
+
+
+
 ## Level 1
 Level 1 is a basic warm-up that requires the user to simply inject active HTML executing `prompt(1)`. The magic is however hidden in the length of the submission. While most browsers allow to execute `prompt(1)` using 24 characters, some do allow for significantly less using an interesting trick on MSIE.
 
