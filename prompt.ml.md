@@ -16,11 +16,11 @@
 
 
 
-## Level 1
-Level 1 is a basic warm-up that requires the user to simply inject active HTML executing `prompt(1)`. The magic is however hidden in the length of the submission. While most browsers allow to execute `prompt(1)` using 24 characters, some do allow for significantly less using an interesting trick on MSIE.
+## [Level 0]
+Level 0 is a basic warm-up that requires the user to simply inject active HTML executing `prompt(1)`. The magic is however hidden in the length of the submission. While most browsers allow to execute `prompt(1)` using 24 characters, some do allow for significantly less using an interesting trick on MSIE.
 
 ### Code
-```
+```javascript
 function escape(input) {
     // warm up
     // script should be executed without user interaction
@@ -45,130 +45,397 @@ The *resize*-event is special on MSIE 10 and older - but not on MSIE 11. What ma
 
 Info: http://msdn.microsoft.com/en-us/library/ie/ms536959%28v=vs.85%29.aspx
 
-## Level 2
+## [Level 1]
 
 ### Code
+```javascript
+function escape(input) {
+    // tags stripping mechanism from ExtJS library
+    // Ext.util.Format.stripTags
+    var stripTagsRE = /<\/?[^>]+>/gi;
+    input = input.replace(stripTagsRE, '');
+
+    return '<article>' + input + '</article>';
+}
+```
 
 ### Solutions
 
 ### Background Info
 
-## Level 3
+## [Level 2]
 
 ### Code
+```javascript
+function escape(input) {
+    //                      v-- frowny face
+    input = input.replace(/[=(]/g, '');
+
+    // ok seriously, disallows equal signs and open parenthesis
+    return input;
+}
+```
+### Solutions
+
+### Background Info
+
+## [Level 3]
+
+### Code
+```javascript
+function escape(input) {
+    // filter potential comment end delimiters
+    input = input.replace(/->/g, '_');
+
+    // comment the input to avoid script execution
+    return '<!-- ' + input + ' -->';
+}```
+### Solutions
+
+### Background Info
+
+## [Level 4]
+
+### Code
+```javascript
+function escape(input) {
+    // make sure the script belongs to own site
+    // sample script: http://prompt.ml/js/test.js
+    if (/^(?:https?:)?\/\/prompt\.ml\//i.test(decodeURIComponent(input))) {
+        var script = document.createElement('script');
+        script.src = input;
+        return script.outerHTML;
+    } else {
+        return 'Invalid resource.';
+    }
+}
+```
+### Solutions
+
+### Background Info
+
+## [Level 5]
+
+### Code
+```javascript
+function escape(input) {
+    // apply strict filter rules of level 0
+    // filter ">" and event handlers
+    input = input.replace(/>|on.+?=|focus/gi, '_');
+
+    return '<input value="' + input + '" type="text">';
+}
+```
 
 ### Solutions
 
 ### Background Info
 
-## Level 4
+## [Level 6]
 
 ### Code
+```javascript
+function escape(input) {
+    // let's do a post redirection
+    try {
+        // pass in formURL#formDataJSON
+        // e.g. http://httpbin.org/post#{"name":"Matt"}
+        var segments = input.split('#');
+        var formURL = segments[0];
+        var formData = JSON.parse(segments[1]);
+
+        var form = document.createElement('form');
+        form.action = formURL;
+        form.method = 'post';
+
+        for (var i in formData) {
+            var input = form.appendChild(document.createElement('input'));
+            input.name = i;
+            input.setAttribute('value', formData[i]);
+        }
+
+        return form.outerHTML + '                         \n\
+<script>                                                  \n\
+    // forbid javascript: or vbscript: and data: stuff    \n\
+    if (!/script:|data:/i.test(document.forms[0].action)) \n\
+        document.forms[0].submit();                       \n\
+    else                                                  \n\
+        document.write("Action forbidden.")               \n\
+</script>                                                 \n\
+        ';
+    } catch (e) {
+        return 'Invalid form data.';
+    }
+}
+```
 
 ### Solutions
 
 ### Background Info
 
-## Level 5
+## [Level 7]
 
 ### Code
+```javascript
+function escape(input) {
+    // pass in something like dog#cat#bird#mouse...
+    var segments = input.split('#');
+    return segments.map(function(title) {
+        // title can only contain 12 characters
+        return '<p class="comment" title="' + title.slice(0, 12) + '"></p>';
+    }).join('\n');
+}
+```
 
 ### Solutions
 
 ### Background Info
 
-## Level 6
+## [Level 8]
 
 ### Code
+```javascript
+function escape(input) {
+    // prevent input from getting out of comment
+    // strip off line-breaks and stuff
+    input = input.replace(/[\r\n</"]/g, '');
+
+    return '                                \n\
+<script>                                    \n\
+    // console.log("' + input + '");        \n\
+</script> ';
+}
+```
 
 ### Solutions
 
 ### Background Info
 
-## Level 7
+## [Level 9]
 
 ### Code
+```javascript
+function escape(input) {
+    // filter potential start-tags
+    input = input.replace(/<([a-zA-Z])/g, '<_$1');
+    // use all-caps for heading
+    input = input.toUpperCase();
+
+    // sample input: you shall not pass! => YOU SHALL NOT PASS!
+    return '<h1>' + input + '</h1>';
+}
+```
 
 ### Solutions
 
 ### Background Info
 
-## Level 8
+## [Level 10]
 
 ### Code
+```javascript
+function escape(input) {
+    // (╯°□°）╯︵ ┻━┻
+    input = encodeURIComponent(input).replace(/prompt/g, 'alert');
+    // ┬──┬ ﻿ノ( ゜-゜ノ) chill out bro
+    input = input.replace(/'/g, '');
+
+    // (╯°□°）╯︵ /(.□. \）DONT FLIP ME BRO
+    return '<script>' + input + '</script> ';
+}
+```
+
 
 ### Solutions
 
 ### Background Info
 
-## Level 9
+## [Level 11]
 
 ### Code
+```javascript
+function escape(input) {
+    // name should not contain special characters
+    var memberName = input.replace(/[[|\s+*/\\<>&^:;=~!%-]/g, '');
+
+    // data to be parsed as JSON
+    var dataString = '{"action":"login","message":"Welcome back, ' + memberName + '."}';
+
+    // directly "parse" data in script context
+    return '                                \n\
+<script>                                    \n\
+    var data = ' + dataString + ';          \n\
+    if (data.action === "login")            \n\
+        document.write(data.message)        \n\
+</script> ';
+}
+```
+
 
 ### Solutions
 
 ### Background Info
 
-## Level 10
+## [Level 12]
 
 ### Code
+```javascript
+function escape(input) {
+    // in Soviet Russia...
+    input = encodeURIComponent(input).replace(/'/g, '');
+    // table flips you!
+    input = input.replace(/prompt/g, 'alert');
+
+    // ノ┬─┬ノ ︵ ( \o°o)\
+    return '<script>' + input + '</script> ';
+}
+```
 
 ### Solutions
 
 ### Background Info
 
-## Level 11
+## [Level 13]
 
 ### Code
+```javascript
+function escape(input) {
+    // extend method from Underscore library
+    // _.extend(destination, *sources) 
+    function extend(obj) {
+        var source, prop;
+        for (var i = 1, length = arguments.length; i < length; i++) {
+            source = arguments[i];
+            for (prop in source) {
+                obj[prop] = source[prop];
+            }
+        }
+        return obj;
+    }
+    // a simple picture plugin
+    try {
+        // pass in something like {"source":"http://sandbox.prompt.ml/PROMPT.JPG"}
+        var data = JSON.parse(input);
+        var config = extend({
+            // default image source
+            source: 'http://placehold.it/350x150'
+        }, JSON.parse(input));
+        // forbit invalid image source
+        if (/[^\w:\/.]/.test(config.source)) {
+            delete config.source;
+        }
+        // purify the source by stripping off "
+        var source = config.source.replace(/"/g, '');
+        // insert the content using mustache-ish template
+        return '<img src="{{source}}">'.replace('{{source}}', source);
+    } catch (e) {
+        return 'Invalid image data.';
+    }
+}
+```
+
 
 ### Solutions
 
 ### Background Info
 
-## Level 12
+## [Level 14]
 
 ### Code
+```javascript
+function escape(input) {
+    // I expect this one will have other solutions, so be creative :)
+    // mspaint makes all file names in all-caps :(
+    // too lazy to convert them back in lower case
+    // sample input: prompt.jpg => PROMPT.JPG
+    input = input.toUpperCase();
+    // only allows images loaded from own host or data URI scheme
+    input = input.replace(/\/\/|\w+:/g, 'data:');
+    // miscellaneous filtering
+    input = input.replace(/[\\&+%\s]|vbs/gi, '_');
+
+    return '<img src="' + input + '">';
+}
+```
+
 
 ### Solutions
 
 ### Background Info
 
-## Level 13
+## [Level 15]
 
 ### Code
+```javascript
+function escape(input) {
+    // sort of spoiler of level 7
+    input = input.replace(/\*/g, '');
+    // pass in something like dog#cat#bird#mouse...
+    var segments = input.split('#');
+
+    return segments.map(function(title, index) {
+        // title can only contain 15 characters
+        return '<p class="comment" title="' + title.slice(0, 15) + '" data-comment=\'{"id":' + index + '}\'></p>';
+    }).join('\n');
+}
+```
+
 
 ### Solutions
 
 ### Background Info
 
-## Level 14
+## [Hidden Level]
 
 ### Code
+```javascript
+function escape(input) {
+    // WORLD -1
+
+    // strip off certain characters from breaking conditional statement
+    input = input.replace(/[}<]/g, '');
+
+    return '                                                     \n\
+<script>                                                         \n\
+    if (history.length > 1337) {                                 \n\
+        // you can inject any code here                          \n\
+        // as long as it will be executed                        \n\
+        {{injection}}                                            \n\
+    }                                                            \n\
+</script>                                                        \n\
+    '.replace('{{injection}}', input);
+}
+```
 
 ### Solutions
 
 ### Background Info
 
-## Level 15
 
-### Code
 
-### Solutions
 
-### Background Info
+[Level 0]: http://prompt.ml/0
+[Level 1]: http://prompt.ml/1
+[Level 2]: http://prompt.ml/2
+[Level 3]: http://prompt.ml/3
+[Level 4]: http://prompt.ml/4
+[Level 5]: http://prompt.ml/5
+[Level 6]: http://prompt.ml/6
+[Level 7]: http://prompt.ml/7
+[Level 8]: http://prompt.ml/8
+[Level 9]: http://prompt.ml/9
+[Level 10]: http://prompt.ml/10
+[Level 11]: http://prompt.ml/11
+[Level 12]: http://prompt.ml/12
+[Level 13]: http://prompt.ml/13
+[Level 14]: http://prompt.ml/14
+[Level 15]: http://prompt.ml/15
+[Hidden Level]: http://prompt.ml/-1
 
-## Level 16
 
-### Code
 
-### Solutions
 
-### Background Info
 
-## Hidden Level
 
-### Code
 
-### Solutions
 
-### Background Info
