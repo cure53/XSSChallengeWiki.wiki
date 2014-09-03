@@ -1,5 +1,5 @@
 # kcal.pw Puzzle 1
-XSS Puzzle published in August 2014
+XSS Puzzle published in August 2014: http://kcal.pw/puzzle.php
 
 ## Intro
 So in early August I *(The author of the challenge, @filedescriptor )* have started a new XSS challenge series "Monday XSS puzzle". As a starter, we ([@filedescriptor](https://twitter.com/filedescriptor) & [@mramydnei](https://twitter.com/mramydnei)) came up with an idea of the scenario where injection appears in a meta tag's content attribute. Throughout the whole challenge, over 100k attempts were received and only 5 bypassers were able to make it through after a couple of hints were given.
