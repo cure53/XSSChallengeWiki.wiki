@@ -151,6 +151,9 @@ function escape(input) {
 
 ## [Level 5]
 
+In level 5 we have bypass a regular expression that attempts to block event handlers and the closing bracket ">" so that we cannot close the existing input tag to execute js. The good thing here is that we can escape out the current attribute, also another fundamental problem with the regex is that it fails to handle multiline input. So we can inject an "on" event followed by a new line and execute javaScript. Note we cannot use autofocus keyword as its being filtered out. However, we could still use onresize event in IE. 
+
+
 ### Code
 ```javascript
 function escape(input) {
@@ -163,6 +166,10 @@ function escape(input) {
 ```
 
 ### Solutions
+```
+"onresize
+="prompt(1)
+```
 
 ### Background Info
 
