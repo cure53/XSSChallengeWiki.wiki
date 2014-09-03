@@ -2,7 +2,7 @@
 XSS Puzzle published in August 2014
 
 ## Intro
-So in early August I *(The author of the challenge, @filedescriptor )* have started a new XSS challenge series "Monday XSS puzzle". As a starter, we (@filedescriptor & @mramydnei) came up with an idea of the scenario where injection appears in a meta tag's content attribute. Throughout the whole challenge, over 100k attempts were received and only 5 bypassers were able to make it through after a couple of hints were given.
+So in early August I *(The author of the challenge, @filedescriptor )* have started a new XSS challenge series "Monday XSS puzzle". As a starter, we ([@filedescriptor](https://twitter.com/filedescriptor) & [@mramydnei](https://twitter.com/mramydnei)) came up with an idea of the scenario where injection appears in a meta tag's content attribute. Throughout the whole challenge, over 100k attempts were received and only 5 bypassers were able to make it through after a couple of hints were given.
 
 ## Setup
 The scenario actually happens in real world quite often, yet the normal solution to it is trivial. In order to make your life harder, several additional restrictions were set:
@@ -10,8 +10,8 @@ The scenario actually happens in real world quite often, yet the normal solution
 * XFO deny
 > Prevents potential charset inheritance issues
 
-* utf-8 charset through meta http-equiv
-> Sidetracker to make you believe it has nothing to deal with charset. In fact the intention is quite clear as <meta charset="utf-8"> should be picked for HTML5 document
+* UTF-8 charset through `<meta http-equiv`
+> Side-tracker to make you believe it has nothing to deal with charset. In fact the intention is quite clear as <meta charset="utf-8"> should be picked for HTML5 document
 
 * htmlspecialchars
 > Prevents escaping from tag-attribute context
@@ -26,20 +26,19 @@ The scenario actually happens in real world quite often, yet the normal solution
 Once you understand the reasons behind those restrictions, it is easy to plan a strategy:
 
 1. Disabling default charset
-> This can only be done abusing IE XSS filter, and that's why it has to be with <meta http-equiv= instead of <meta charset=
+> This can only be done abusing IE XSS filter, and that's why it has to be with `<meta http-equiv=` instead of `<meta charset=`.
 
 2. Overriding charset
 > Because you need to generate tags, you need to use non-ASCII based charset or some charset quirks to achieve it. This can be done via charset attribute of meta afterwards
 
-So far so good. Now here comes two branches, the hard way and the easy way(i.e. expected solution). @kinugawamasato and @OrenHafif both managed to use some IBM charset to construct complicated payloads, which is amazing. I am not going to explain the hard way but I will share their solutions below. Now how about the easy way? Well, @kinugawamasato has published some mind-blowing charset related quirks, let's take a look:
-http://l0.cm/encodings/test1/. As you may notice, ISO-2022-JP under IE has some weird behaviors which can generate both less than sign(<) and greater than sign(>), which is a perfect candidate for the solution.
+So far so good. Now here comes two branches, the hard way and the easy way(i.e. expected solution). [@kinugawamasato](https://twitter.com/kinugawamasato) and [@orenhafif](https://twitter.com/orenhafif) both managed to use some IBM charset to construct complicated payloads, which is amazing. I am not going to explain the hard way but I will share their solutions below. Now how about the easy way? Well, [@kinugawamasato](https://twitter.com/kinugawamasato) has published some mind-blowing charset related quirks, let's take a look:
+http://l0.cm/encodings/test1/. As you may notice, ISO-2022-JP under IE has some weird behaviors which can generate both less than sign (`<`) and greater than sign (`>`), which is a perfect candidate for the solution.
 
-However, we soon meet another barrier: the specific sequence will trigger the XSS filter making it erase all content. This is where most solvers took a lot of time on. Surely there may be other ways to trick the XSS filter into accepting the sequence, but you don't need to figure that out. Remember the fact that plus sign(+) is filtered? We can simply obfuscate the shift-sequences using the plus sign(+). Say something like %1B$%2BB is introduced, the XSS filter won't recognize it as the rules cannot catch it.
+However, we soon meet another barrier: the specific sequence will trigger the XSS filter making it erase all content. This is where most solvers took a lot of time on. Surely there may be other ways to trick the XSS filter into accepting the sequence, but you don't need to figure that out. Remember the fact that plus sign (`+`) is filtered? We can simply obfuscate the shift-sequences using the plus sign. Say something like `%1B$%2BB` is introduced, the XSS filter won't recognize it as the rules cannot catch it.
 
-That's it. The remaining part is to place a XSS vector to trigger alert(1).
+That's it. The remaining part is to place a XSS vector to trigger `alert(1)`.
 
 ## Code
-
 ```
 <!--
 <?php header('X-Frame-Options: deny'); ?>
@@ -64,6 +63,11 @@ That's it. The remaining part is to place a XSS vector to trigger alert(1).
 ;charset=cp1025'http-equiv='Content-Type' LÉÙÔ@É~[@ÖÔä¢Ö¥Å~m~`JZ^NNm^mm~mNm^mmmm~mmNmm^mmmmmm~mmmmNmm^[JMOO}}N}}]
 JmZNMOO}}N}}]JmmZNMOO}}N}}]JmmmmZNMO}}N}}]JmZNM[N}}]JmmmmmmZZMm]n&
 <meta http-equiv=>
+```
+A [second bypass](http://tinyurl.com/kg72uzd) submitted by @kinugawamasato requires user interaction to work:
+
+```
+;charset=cp1025'http-equiv='Content-Type' LÂĨ@֕Ɩä≕~m~`JZ^NNm^mm~mNm^mmmm~mmNmm^mmmmmm~mmmmNmm^[JMOO}}N}}]JmZNMOO}}N}}]JmmZNMOO}}N}}]JmmmmZNMO}}N}}]JmZNM[N}}]JmmmmmmZZMm]nLɆفԅ@Ʉ~[n&<meta http-equiv=>
 ```
 
 @orenhafif [PoC](http://jsbin.com/rixid/1)
