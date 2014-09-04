@@ -446,7 +446,8 @@ The idea is to *redefine* the `source` value and use some filters against themse
 To do this, we must remind some main rules:
 * there **must** be only one `source` key
 * the `source` key **must** have a valid value otherwise will be removed:
-  * ```javascript
+  * 
+  ```javascript
   // forbit invalid image source
   if (/[^\w:\/.]/.test(config.source)) {
       delete config.source;
