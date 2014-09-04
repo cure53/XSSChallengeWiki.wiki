@@ -107,6 +107,13 @@ The shortest solution is (**35 chars**):
 ### Background Info
 
 ## [Level 3]
+Level 3 requires to break out the input from an HTML comment structure. 
+I'd be easy if it were not for a nice limitation that blocks all potential comment end delimeters respecting what the [HTML Specifications] defines:
+
+> "...  the comment must be ended by the three character sequence U+002D HYPHEN-MINUS, U+002D HYPHEN-MINUS, U+003E GREATER-THAN SIGN (-->)."
+
+But, as [Mario noted here] (in the 2012), HTML5 comments are a litte bit special... the `--!>` character sequence is valid to close comments and to bypass the filter too!
+
 
 ### Code
 ```javascript
@@ -120,8 +127,14 @@ function escape(input) {
 ```
 
 ### Solutions
-
+This **25 characters** length solution works in all browsers:
+```html
+--!><svg/onload=prompt(1)
+```
 ### Background Info
+[HTML Specifications]: http://www.whatwg.org/specs/web-apps/current-work/multipage/syntax.html#comments
+[Mario noted here]: https://twitter.com/0x6D6172696F/status/240028495042981888
+
 
 ## [Level 4]
 
