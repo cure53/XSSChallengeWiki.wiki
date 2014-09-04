@@ -436,6 +436,74 @@ eval(0x258da033.toString(30))(1)
 ### Background Info
 
 ## [Level 13]
+Level 13 requires a couple of interesting tricks, one of which will be useful for the hidden challenge!  
+The main goal of this challenge is to tamper a JSON object (`config`) with a special key (`source`) bypassing a bunch of limitations.
+
+Analyzing the code, there's no way to inject any attack vector within `source`, the only hope is in the `__proto__` property of `Object.prototype`. 
+A [**deprecated** property] that is still present in Firefox and Chrome. 
+
+The idea is to *redefine* the `source` value and use some filters against themselves, yeah mad but awesome!  
+To do this, we must remind some main rules:
+* there **must** be only one `source` key
+* the `source` key **must** have a valid value otherwise will be removed:
+  * ```javascript
+  // forbit invalid image source
+  if (/[^\w:\/.]/.test(config.source)) {
+      delete config.source;
+  }
+  ```
+
+So, if we provide an object like this:
+```javascript
+{"source":"_-_invalid-URL_-_","__proto__":{"source":"my_evil_payload"}}`
+```
+
+we have a valid object with two keys: `source` and `__proto__`.
+```javascript
+config = {
+    "source": "_-_invalid-URL_-_",
+    "__proto__": {
+        "source": "my_evil_payload"
+    }
+}
+```
+
+Now the interesting part. We said that the 2nd rule wants a valid image source, but the one provided is not valid (`_-_invalid-URL_-_`) and thus
+we triggered the delete instruction: `delete config.source;`. Awesome! That's is what we were looking for.  
+At this point the `config` object is as follow:
+```javascript
+config = {
+    "__proto__": {
+        "source": "my_evil_payload"
+    }
+}
+```
+This means that we have a new getter for `source`!  
+In fact, `config.source` is equal to `config.__proto__.source`, this because `__proto__` is an accessor property (getter/setter function).
+
+Ok, we have a way to inject our attack vector within `source`, but now the problem is this rule:
+```javascript
+var source = config.source.replace(/"/g, '');
+```
+
+if we cannot inject a `"` character we still cannot break the injection point:
+```html
+<img src="{{source}}">;
+``` 
+
+We need another trick .. say hello to **String.replace()**!  
+Yes, many people don't know that the `replace` method accepts some **[Special replacement patterns]**. 
+This is what we need:
+```
+ $`   | Inserts the portion of the string that follows the matched substringe 
+```
+
+So, injecting: 
+```javascript
+{"source":"_-_invalid-URL_-_","__proto__":{"source":"$`onerror=prompt(1)>"}}
+```
+we'll have a working payload!
+ 
 
 ### Code
 ```javascript
@@ -476,8 +544,15 @@ function escape(input) {
 
 
 ### Solutions
+This solution is **59 characters** length and works in Firefox and Chrome.
+```javascript
+{"source":{},"__proto__":{"source":"$`onerror=prompt(1)>"}}
 
+```
 ### Background Info
+[**deprecated** property]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/proto
+[Special replacement patterns]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace#Description
+
 
 ## [Level 14]
 
