@@ -235,6 +235,10 @@ function escape(input) {
 
 ## [Level 7]
 
+In level 6, the regex tries forbid the use of Javascript, vbscript and data uri to prevent us to executing the JavaScript.
+
+However, the problem is that the allows us to create our own inputs which could use to clobber the action property. As a reason of DOM clobbering, document.forms[0].action would return our newly created input field instead of the actual form attribute and hence allowing us to execute our javaScript.
+
 ### Code
 ```javascript
 function escape(input) {
@@ -248,6 +252,17 @@ function escape(input) {
 ```
 
 ### Solutions
+
+The following would be a 33 chars solution: 
+
+```
+javascript:prompt(1)#{"action":1}
+```
+However, it could be shortened in Internet explorer by using vbscript, which would lead us to 29 chars solution.
+
+```
+vbscript:prompt(1)#{"action":1}
+```
 
 ### Background Info
 
