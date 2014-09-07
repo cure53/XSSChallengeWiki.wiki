@@ -10,4 +10,5 @@ The following list is meant to provide links to older XSS challenges and the res
 * XSS Challenge By Krzysztof Kotowicz [http://kotowicz.net/shoutbox/shoutbox.php]
 * Blacklist WAF Bypass Challenge 1 [https://hack.me/101575/bypass-blacklist-based-waf-challenge.html]
 * Blacklist WAF Bypass Challenge 2 [https://hack.me/101705/rhainfosec-xss-challenge-2.html]
-* XSS Challenge 1 and 2 by avlidienbrunn [http://avlidienbrunn.se/xsschallenge/] [http://avlidienbrunn.se/xsschallenge2/]
+* avlidienbrunn XSS challenge 1 [http://avlidienbrunn.se/xsschallenge/] [http://avlidienbrunn.se/xsschallenge/solvers.txt]
+* avlidienbrunn XSS challenge 2 [http://avlidienbrunn.se/xsschallenge2]
