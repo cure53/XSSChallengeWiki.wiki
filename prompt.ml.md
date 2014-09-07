@@ -250,6 +250,21 @@ vbscript:prompt(1)#{"action":1}
 
 ## [Level 7]
 
+In Level 7, the input is split to segments separated by the # char.
+Each segment is stripped to a maximum length of 12 chars, and warped in a `<p>` tag.
+
+The trick is to use the first segment to close the `<p>` tag and start our own tag (in this case `<svg` )
+Then, we open an attribute to contain the “junk” that will be placed between the first and second segments.
+
+In the second segment, we close our “junk” attribute, and open our event (“onload”), then we use a JS comment (/*) to contain the “junk” that will be placed between the second and third segments
+
+In the third segment we close the JS comment, and call prompt(1)
+
+```html
+<p class="comment" title=""><svg/a="></p>
+<p class="comment" title=""onload='/*"></p>
+<p class="comment" title="*/prompt(1)'"></p>
+```
 
 ### Code
 ```javascript
@@ -264,6 +279,12 @@ function escape(input) {
 ```
 
 ### Solutions
+
+The following is a 34 chars solution: 
+
+```
+"><svg/a=#"onload='/*#*/prompt(1)'
+```
 
 ### Background Info
 
