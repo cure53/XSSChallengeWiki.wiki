@@ -6,7 +6,7 @@ The following list is meant to provide links to older XSS challenges and the res
 * Cure53 X-Mas Challenge '13 [https://cure53.de/xmas2013/writeup]
 * Hackvector XSS Challenges [http://challenge.hackvertor.co.uk/?challenge]
 * Soroush Dallili's XSS Challenge series [https://soroush.secproject.com/blog/2012/04/secproject-web-appsec-challenge-series-1/]
-* XSS Challenge Six Levels [https://xss-game.appspot.com/]
+* XSS Challenge Six Levels [https://xss-game.appspot.com/] [http://blog.dornea.nu/2014/06/02/googles-xss-game-solutions/]
 * XSS Challenge By Krzysztof Kotowicz [http://kotowicz.net/shoutbox/shoutbox.php]
 * Blacklist WAF Bypass Challenge 1 [https://hack.me/101575/bypass-blacklist-based-waf-challenge.html]
 * Blacklist WAF Bypass Challenge 2 [https://hack.me/101705/rhainfosec-xss-challenge-2.html]
