@@ -594,6 +594,25 @@ This solution is **59 characters** length and works in Firefox and Chrome.
 
 ## [Level 14]
 
+In Level 14 we must get over a few restrictions:
+
+* The code must be UPPER CASE.
+* You can’t load anything from any URI scheme except for: `data:`
+* \, &, and % are blocked, so you can’t hide the lower case xss in hex / decimal encoding (`&#00;`, `\x00`, `%00`, etc..)
+
+The Firefox solution is to use the data scheme and hide the payload in base64. 
+This will work because FF accepts "BASE64" as an encoding definition (compared to other browsers that require "base64" in lower case). 
+
+The remaining challenge is to craft a payload that will be represented upper case chars of base64. 
+This can be achieved by using an upper case payload. for example, the following payload:
+
+```html
+  <SCRIPT /
+SRC	 =HTTPS:PMT1.ML>	</SCRIPT	<>
+```
+
+Translates to: `ICA8U0NSSVBUIC8KU1JDCSA9SFRUUFM6UE1UMS5NTD4JPC9TQ1JJUFQJPD4=`
+
 ### Code
 ```javascript
 function escape(input) {
@@ -613,6 +632,12 @@ function escape(input) {
 
 
 ### Solutions
+
+The following is a **94 chars** solution for FF:
+
+```
+"><IFRAME/SRC="x:text/html;base64,ICA8U0NSSVBUIC8KU1JDCSA9SFRUUFM6UE1UMS5NTD4JPC9TQ1JJUFQJPD4=
+```
 
 ### Background Info
 
