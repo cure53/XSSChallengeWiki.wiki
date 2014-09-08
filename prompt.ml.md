@@ -5,15 +5,13 @@
 ## Rules
 * Call `prompt(1)` to win! 
 * Run the payload without user interaction
-* The payload must renders in at least one of these browsers:
+* The payload must render in at least one of these browsers:
 
   - Chrome (Latest version)
   - Firefox (Latest version)
-  - Internet Explorer 10
+  - Internet Explorer 10 or 11
 
-* The shorter the payload and better is!
-
-
+* The shorter the payload the better it is!
 
 
 ## [Level 0]
@@ -160,16 +158,23 @@ function escape(input) {
 ```
 
 ### Solutions
-The following solution is *21 characters* length but the record is **17 characters** that means a two characters domain for the *attacker*!  
+The following solution is *21 characters* length but the record is **17 characters** that means a two characters domain for the *attacker*.
 ```
 //prompt.ml%2f@ᄒ.ws/✌
 ```
 
+The trick to solve the level with 17 characters only lies hidden in a transformation behavior some browsers apply when converting Unicode characters to URLs. A certain range of characters resolves to three other characters of which one is a dot - the dot we need for the URL. The following vectors uses the domain *14.rs* that can be expressed by two characters only. One for the sequence *14.* and one for the sequence *rs*:
+```
+//prompt.ml%2f@⒕₨
+```
+
 ### Background Info
+
+While the first part of the solution for this level is easy to find, using protocol relative URLs and incomplete HTTP Basic Authentication, the Unicode trick was the hard part. As can be seen, the ways how browsers treat Unicode in URLs and especially domains is quirky and offers a large playground for attacks and obfuscation.
 
 ## [Level 5]
 
-In level 5 we have bypass a regular expression that attempts to block event handlers and the closing bracket ">" so that we cannot close the existing input tag to execute js. The good thing here is that we can escape out the current attribute, also another fundamental problem with the regex is that it fails to handle multiline input. So we can inject an "on" event followed by a new line and execute JavaScript. Note we cannot use autofocus keyword as its being filtered out. However, we could still use onresize event in IE. 
+In level 5 we have bypass a regular expression that attempts to block event handlers and the closing bracket ">" so that we cannot close the existing input tag to execute JavaScript. The good thing here is that we can escape out the current attribute, also another fundamental problem with the regular expression is that it fails to handle multi-line input. So we can inject an "on" event followed by a new line and execute JavaScript. Note we cannot use `autofocus` keyword as its being filtered out. However, we could still use `onresize` event in IE. 
 
 
 ### Code
