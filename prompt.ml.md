@@ -366,8 +366,8 @@ Oh, and we can use HTML comments in JavaScript because... because browsers.
  
 ## [Level 9]
 
-Level 9 was easy to solve initially but spice to shorten down bit by bit. In essence, the problem in this level is that we cannot use the combination of word-characters (`a-Z`) when preceded by a lesser-than (`<`).
- 
+Level 9 uses the following regular expression "<([a-zA-Z])" which prevents the user from adding any alphabet followed by an opening bracket (<) and hence preventing us from injecting a valid HTML tag. However the problem here is the toUpperCase() function does not handle unicode conversion very well. The ſ in unicode when passed through the toUpperCase() function would be converted to the letter "S" hence solving our problem.
+
 ### Code
 ```javascript
 function escape(input) {
@@ -389,6 +389,17 @@ The following solution, **23 characters** in length, uses the URL trick shown in
 <ſvg><ſcript/href=//⒕₨>
 ```
  
+The following is a universal solution for all browsers:
+```
+<ſcript/src=//⒕₨></script>
+```
+
+We can have an even shorter version with svg in IE:
+
+```
+<svg><script/href=⒕₨ />
+```
+
 ### Background Info
 
 The special part here is the transformation behavior. Not all Unicode characters have matching representations when casted to capitals - so browsers often tend to simply take a look-alike, best-fit mapping ASCII character instead. There's a fairly large range of characters with this behavior and all browsers do it a bit differently.  
