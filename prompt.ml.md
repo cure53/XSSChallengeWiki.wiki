@@ -10,8 +10,9 @@ A complex 16-Level XSS Challenge, held in summer 2014 (+1 Hidden Level)
  
   - Chrome (Latest version)
   - Firefox (Latest version)
-  - Internet Explorer 10 or edge(in IE10 compatibility view)
+  - Internet Explorer 10 or newer versions (in IE10 compatibility view)
  
+* Each level has solutions for at least two browsers
 * The shorter the payload the better it is!
  
  
@@ -106,7 +107,7 @@ Level 3 requires to break out the input from an HTML comment structure. It'd be 
  
 > "...  the comment must be ended by the three character sequence U+002D HYPHEN-MINUS, U+002D HYPHEN-MINUS, U+003E GREATER-THAN SIGN (-->)."
  
-But, as it was first noted in 2012, HTML5 comments are a little bit special. Not only `-->` but also the character sequence `--!>` is valid to close comments and thereby it possible to bypass this filter as well.
+But, as it was first noted in 2012, HTML5 comments are a little bit special. Not only `-->` but also the character sequence `--!>` has the ability to close comments and thereby it possible to bypass this filter as well.
  
  
 ### Code
@@ -129,7 +130,8 @@ This **25 characters** length solution works in all browsers:
 
 ### Background Info
 
-Comments are special in almost any language. This does not exclude HTML of course:
+Although the character sequence `--!>` raises `Parse error`, the [HTML Specifications] defines the tokenization that switches the character sequence to `Comment end bang state`, which makes it an alternative to end a comment.
+In addition, comments are special in almost any language. This does not exclude HTML of course:
  
 [HTML Specifications]: http://www.whatwg.org/specs/web-apps/current-work/multipage/syntax.html#comments
 [Mention of this behavior]: https://twitter.com/0x6D6172696F/status/240028495042981888
