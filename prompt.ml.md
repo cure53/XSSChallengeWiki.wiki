@@ -103,7 +103,7 @@ The magic of this level's solution is once again caused by SVG. This time not on
  
 ## [Level 3]
  
-Level 3 requires to break out the input from an HTML comment structure. It'd be easy if it were not for a tricky limitation that blocks all potential ending comment delimeters respective to what the [HTML Specifications] defines:
+Level 3 requires to break out the input from an HTML comment structure. It'd be easy if it were not for a tricky limitation that blocks all potential ending comment delimeters respective to what the [HTML Specifications](http://www.whatwg.org/specs/web-apps/current-work/multipage/syntax.html#comments) defines:
  
 > "...  the comment must be ended by the three character sequence U+002D HYPHEN-MINUS, U+002D HYPHEN-MINUS, U+003E GREATER-THAN SIGN (-->)."
  
@@ -130,20 +130,14 @@ This **25 characters** length solution works in all browsers:
 
 ### Background Info
 
-Although the character sequence `--!>` raises a `Parse error`, the [HTML Specifications] defines the tokenization that switches the character sequence to [Comment end bang state], which makes it an alternative to end a comment:
+Although the character sequence `--!>` raises a `Parse error`, the [HTML Specifications](http://www.whatwg.org/specs/web-apps/current-work/multipage/syntax.html#comments) defines the tokenization that makes it an alternative to end a comment:
 > 12.2.4.50 Comment end state,
 >> U+0021 EXCLAMATION MARK (!): Parse error. Switch to the comment end bang state.
-
 
 > 12.2.4.51 Comment end bang state,
 >> U+003E GREATER-THAN SIGN (>): Switch to the data state. Emit the comment token.
 
 To conclude, comments are special in almost any language. This does not exclude HTML of course:
- 
-[HTML Specifications]: http://www.whatwg.org/specs/web-apps/current-work/multipage/syntax.html#comments
-[Comment end bang state]: http://www.whatwg.org/specs/web-apps/current-work/multipage/syntax.html#comment-end-bang-state
-[Mention of this behavior]: https://twitter.com/0x6D6172696F/status/240028495042981888
- 
  
 ## [Level 4]
  
@@ -202,7 +196,7 @@ function escape(input) {
  
 ### Solutions
 
-One way to do it is to trick the element into thinking it's an image-input. We simply set the `type` to `image` due to the fact that the `type` after (second attribute) cannot override the previous one, as [HTML Specifications] states:
+One way to do it is to trick the element into thinking it's an image-input. We simply set the `type` to `image` due to the fact that the `type` after (second attribute) cannot override the previous one, as [HTML Specifications](http://www.w3.org/TR/html5/syntax.html#before-attribute-name-state) states:
 
 > When the user agent leaves the attribute name state (and before emitting the tag token, if appropriate), the complete attribute's name must be compared to the other attributes on the same token; if there is already an attribute on the token with the exact same name, then this is a parse error and the new attribute must be removed from the token.
 
@@ -211,17 +205,15 @@ Then we can assign a `src` and then use an error handler:
 
 ```html
 "type=image src onerror
-=prompt(1)
+="prompt(1)
 ```
 
-But as we haved already learned, in MSIE we can use `onresize` and things will smoothly get much shorter.
+But as we have already learned, in MSIE we can use `onresize` and things will smoothly get much shorter.
  
 ```html
 "onresize
 ="prompt(1)
 ```
-
-[HTML Specifications]: http://www.w3.org/TR/html5/syntax.html#before-attribute-name-state
  
 ### Background Info
 
@@ -329,6 +321,7 @@ None so far, this level was a classic puzzle challenge and no browser quirks wer
 There are two challenges to be solved in level 8. The first is to use a valid JavaScript line separator and the second is to find an alternative way to comment out code. As one may notice from the code, the characters `\r\n` are filtered out. However, the following chars are also treated as a valid line separators in JavaScript:
  
 **[Line Separator]** - `U+2028`
+
 **[Paragraph Separator]** - `U+2029`
  
 Injecting [Line Separator] character returns the following output:
@@ -382,7 +375,10 @@ Oh, and we can use HTML comments in JavaScript because... because browsers.
  
 ## [Level 9]
 
-Level 9 uses the regular expression "<([a-zA-Z])" which prevents the user from adding any alphabet followed by an opening bracket (`<`) and hence preventing us from injecting a valid HTML tag. However the problem here is the `toUpperCase()` method does not handle unicode conversion very well. The `ſ` character, when passed to the `toUpperCase()` function would be converted to the ASCII character "S" hence solving our problem.
+Level 9 uses the regular expression "<([a-zA-Z])" which prevents the user from adding any alphabet followed by an opening bracket (`<`) and hence preventing us from injecting a valid HTML tag. However the problem here is the `toUpperCase()` method converts not only English alphabet, but also some Unicode characters, as [ECMAScript Language Specification](http://ecma-international.org/ecma-262/5.1/#sec-15.5.4.18) states:
+> This function behaves in exactly the same way as String.prototype.toLowerCase, except that characters are mapped to their uppercase equivalents as specified in the Unicode Character Database.
+
+The `ſ` character, when passed to the `toUpperCase()` function would be converted to the ASCII character "S" hence solving our problem.
 
 ### Code
 ```javascript
