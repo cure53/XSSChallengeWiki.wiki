@@ -417,6 +417,12 @@ The following is a universal solution for all browsers, requiring **26 character
 <ſcript/ſrc=//⒕₨></ſcript>
 ```
 
+or using async attribute **23 characters**:
+
+```
+<ſcript/async/src=//⒛₨>
+```
+
 ### Background Info
 
 The special part here is the transformation behavior. Not all Unicode characters have matching representations when casted to capitals - so browsers often tend to simply take a look-alike, best-fit mapping ASCII character instead. There's a fairly large range of characters with this behavior and all browsers do it a bit differently.  
