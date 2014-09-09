@@ -101,6 +101,10 @@ In future we will be able to use cool ES6 solutions!
 ```
 <script>eval.call`${'prompt\x281)'}`</script>
 ```
+or more specific
+```
+<script>prompt.call`${1}`</script>
+```
  
 ### Background Info
 
