@@ -511,7 +511,13 @@ for((i)in(self))eval(i)(1)
  
 ### Background Info
 
-Interesting with the brute-force solution is the lack of "fatal errors" being thrown. Despite the code clearly yielding exceptions when executed in a normal window, it does not when being executed in the context of an Iframe.
+Interesting with the brute-force solution is the lack of "fatal errors" being thrown. Despite the code clearly yielding exceptions when executed in a normal window, it does not when being executed in the context of an Iframe. In IE10- last assigned property of object makes it first.
+
+```javascript
+window.prompt = function(n) {
+    n === 1 && parent.postMessage({passed: true, code: JSON.parse(name).input}, '*');
+};
+```
  
 ## [Level 13]
  
