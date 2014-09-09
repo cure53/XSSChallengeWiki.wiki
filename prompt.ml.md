@@ -130,10 +130,11 @@ This **25 characters** length solution works in all browsers:
 
 ### Background Info
 
-Although the character sequence `--!>` raises `Parse error`, the [HTML Specifications] defines the tokenization that switches the character sequence to `Comment end bang state`, which makes it an alternative to end a comment.
-In addition, comments are special in almost any language. This does not exclude HTML of course:
+Although the character sequence `--!>` raises a `Parse error`, the [HTML Specifications] defines the tokenization that switches the character sequence to [Comment end bang state], which makes it an alternative to end a comment.
+To conclude, comments are special in almost any language. This does not exclude HTML of course:
  
 [HTML Specifications]: http://www.whatwg.org/specs/web-apps/current-work/multipage/syntax.html#comments
+[Comment end bang state]: http://www.whatwg.org/specs/web-apps/current-work/multipage/syntax.html#comment-end-bang-state
 [Mention of this behavior]: https://twitter.com/0x6D6172696F/status/240028495042981888
  
  
@@ -176,7 +177,7 @@ While the first part of the solution for this level is easy to find, using proto
  
 ## [Level 5]
  
-In level 5 we have to bypass a regular expression that attempts to block event handlers and the closing bracket ">" so that we cannot close the existing input tag to execute JavaScript. The good thing here is that we can easily escape the current attribute. Another fundamental problem with the regular expression is that it fails to handle multi-line input.
+In level 5 we have to bypass a regular expression that attempts to block event handlers and the closing bracket ">" so that we cannot close the existing input tag to execute JavaScript. The good thing here is that we can easily escape the current attribute. Another fundamental problem with the regular expression is that it fails to handle multi-line input, i.e. `U+000A LINE FEED (LF)` and `U+000C FORM FEED (FF)`, which are also attribute separators.
 
 So we can inject an event handler followed by a new line and then execute arbitrary JavaScript. Note that we cannot use `autofocus` keyword as its being filtered out. However, we could still use `onresize` event in MSIE.
  
@@ -194,7 +195,7 @@ function escape(input) {
  
 ### Solutions
 
-One way to do it is to trick the element into thinking it's an image-input. We simply reset the `type`, assign a `src` and then use an error handler:
+One way to do it is to trick the element into thinking it's an image-input. We simply set the `type` to `image` as the second attribute cannot not override it. Then we can assign a `src` and then use an error handler:
 
 ```html
 "type=image
@@ -202,7 +203,7 @@ src=x"onerror
 ="prompt(1)
 ```
 
-But as we already learned, in MSIE we can use `onresize` and things will smoothly get much shorter.
+But as we haved already learned, in MSIE we can use `onresize` and things will smoothly get much shorter.
  
 ```html
 "onresize
@@ -211,7 +212,7 @@ But as we already learned, in MSIE we can use `onresize` and things will smoothl
  
 ### Background Info
 
-Nothing too special here. Just keep in mind: Sometimes, by turning an input into an image-input, we can turn a hard-to exploit XSS vulnerability into something that executes without user interaction. Think `type="hidden"` for example.
+Nothing too special here. Just keep in mind: There are pitfalls in Regular Expression everywhere. Sometimes, by turning an input into an image-input, we can turn a hard-to exploit XSS vulnerability into something that executes without user interaction. Think `type="hidden"` for example.
  
 ## [Level 6]
  
