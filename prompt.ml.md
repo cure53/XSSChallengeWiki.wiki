@@ -130,7 +130,13 @@ This **25 characters** length solution works in all browsers:
 
 ### Background Info
 
-Although the character sequence `--!>` raises a `Parse error`, the [HTML Specifications] defines the tokenization that switches the character sequence to [Comment end bang state], which makes it an alternative to end a comment.
+Although the character sequence `--!>` raises a `Parse error`, the [HTML Specifications] defines the tokenization that switches the character sequence to [Comment end bang state], which makes it an alternative to end a comment:
+> U+0021 EXCLAMATION MARK (!)
+Parse error. Switch to the comment end bang state.
+
+> U+003E GREATER-THAN SIGN (>)
+Switch to the data state. Emit the comment token.
+
 To conclude, comments are special in almost any language. This does not exclude HTML of course:
  
 [HTML Specifications]: http://www.whatwg.org/specs/web-apps/current-work/multipage/syntax.html#comments
@@ -195,7 +201,12 @@ function escape(input) {
  
 ### Solutions
 
-One way to do it is to trick the element into thinking it's an image-input. We simply set the `type` to `image` as the second attribute cannot not override it. Then we can assign a `src` and then use an error handler:
+One way to do it is to trick the element into thinking it's an image-input. We simply set the `type` to `image` due to the fact that the `type` afterwards (second attribute) cannot not override the previous one, as [HTML Specifications] states:
+
+> When the user agent leaves the attribute name state (and before emitting the tag token, if appropriate), the complete attribute's name must be compared to the other attributes on the same token; if there is already an attribute on the token with the exact same name, then this is a parse error and the new attribute must be removed from the token.
+
+
+Then we can assign a `src` and then use an error handler:
 
 ```html
 "type=image
@@ -209,10 +220,12 @@ But as we haved already learned, in MSIE we can use `onresize` and things will s
 "onresize
 ="prompt(1)
 ```
+
+[HTML Specifications]: http://www.w3.org/TR/html5/syntax.html#before-attribute-name-state
  
 ### Background Info
 
-Nothing too special here. Just keep in mind: There are pitfalls in Regular Expression everywhere. Sometimes, by turning an input into an image-input, we can turn a hard-to exploit XSS vulnerability into something that executes without user interaction. Think `type="hidden"` for example.
+Nothing too special here. Just keep in mind: There are pitfalls in regular expression everywhere. Sometimes, by turning an input into an image-input, we can turn a hard-to exploit XSS vulnerability into something that executes without user interaction. Think `type="hidden"` for example.
  
 ## [Level 6]
  
@@ -315,8 +328,8 @@ None so far, this level was a classic puzzle challenge and no browser quirks wer
  
 There are two challenges to be solved in level 8. The first is to use a valid JavaScript line separator and the second is to find an alternative way to comment out code. As one may notice from the code, the characters `\r\n` are filtered out. However, the following chars are also treated as a valid line separators in JavaScript:
  
-**[Line Separator]** - `\u2028`
-**[Paragraph Separator]** - `\u2029`
+**[Line Separator]** - `U+2028`
+**[Paragraph Separator]** - `U+2029`
  
 Injecting [Line Separator] character returns the following output:
 ```
@@ -352,10 +365,10 @@ function escape(input) {
  
 ### Solutions
  
-This solution is **14 characters** length and is valid in Chrome and FF.
+This solution is **14 characters** length and is valid in Chrome and Firefox.
 
 ```javascript
-[\u2028]prompt(1)[\u2028]-->
+[U+2028]prompt(1)[U+2028]-->
 ```
  
 ### Background Info
