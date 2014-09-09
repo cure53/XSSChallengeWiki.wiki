@@ -477,6 +477,8 @@ function escape(input) {
  
 ### Solutions
 
+**15 chars**
+
 ```
 "(prompt(1))in"
 ```
@@ -490,6 +492,14 @@ function escape(input) {
 ```
  
 ### Background Info
+
+"test"(alert(1)) doesn’t show pursing error, only returns runtime exception:
+TypeError: string is not a function 
+
+same story with alert(1)in"test"
+TypeError: Cannot use 'in' operator to search for 'undefined' in test 
+
+but we don’t care because our alert runs first.
  
 ## [Level 12]
 Level 12 is similar to level 10 but the regular expressions used for filtering are different. The first real challenge is to deal with the `encodeURIComponent` instruction. Using this function, characters like `/`, `=`, `?`, etc. are getting URL encoded and therefore most of attack vectors are no longer usable. Anyway, dots and parentheses aren't encoded and they are good to create a working attack vector using the JavaScript function `toString()`.
