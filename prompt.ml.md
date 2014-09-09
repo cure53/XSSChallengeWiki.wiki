@@ -494,10 +494,14 @@ function escape(input) {
 ### Background Info
 
 "test"(alert(1)) doesn’t show pursing error, only returns runtime exception:
-TypeError: string is not a function 
+```
+TypeError: string is not a function
+```
 
-same story with alert(1)in"test"
-TypeError: Cannot use 'in' operator to search for 'undefined' in test 
+same story with alert(1)in"test":
+```
+TypeError: Cannot use 'in' operator to search for 'undefined' in test
+```
 
 but we don’t care because our alert runs first.
  
