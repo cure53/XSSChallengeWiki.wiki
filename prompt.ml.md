@@ -366,7 +366,7 @@ Oh, and we can use HTML comments in JavaScript because... because browsers.
  
 ## [Level 9]
 
-Level 9 uses the following regular expression "<([a-zA-Z])" which prevents the user from adding any alphabet followed by an opening bracket (<) and hence preventing us from injecting a valid HTML tag. However the problem here is the toUpperCase() function does not handle unicode conversion very well. The ſ in unicode when passed through the toUpperCase() function would be converted to the letter "S" hence solving our problem.
+Level 9 uses the regular expression "<([a-zA-Z])" which prevents the user from adding any alphabet followed by an opening bracket (`<`) and hence preventing us from injecting a valid HTML tag. However the problem here is the `toUpperCase()` method does not handle unicode conversion very well. The `ſ` character, when passed to the `toUpperCase()` function would be converted to the ASCII character "S" hence solving our problem.
 
 ### Code
 ```javascript
@@ -391,7 +391,7 @@ The following solution, **23 characters** in length, uses the URL trick shown in
  
 The following is a universal solution for all browsers, requiring **26 characters**:
 ```
-<ſcript/src=//⒕₨></script>
+<ſcript/ſrc=//⒕₨></ſcript>
 ```
 
 ### Background Info
@@ -746,27 +746,18 @@ In latest FF Aurora builds, we can also use the following **35 character** solut
 No additional background info here, the challenge is a classic puzzle. The shortest vector however is interesting as it uses ECMA Script 6 as a shortcut. This however only works in latest Firefox Aurora builds.
  
 ## [Hidden Level]
-To conclude the challenge @filedescriptor placed a hidden level.  
-At first glance, because of the [history API], it seems an `HTML5` challenge but it is not.
-The goal is to break the conditional statement and, of course, call `prompt(1)`.
-Furthermore, there is a simple but really effective filter to bypass:
+To conclude the challenge @filedescriptor placed a hidden level. At first glance, because of the [history API], it seems an `HTML5` challenge but it is not. The goal is to break the conditional statement and, of course, call `prompt(1)`. Furthermore, there is a simple but really effective filter to bypass:
 
 * `}` and `<` are denied
 
-
-
 Ok this challenge is pure madness, I agree but if you've done all levels before, surely you remember the special trick in [Level 13] about the replace function.
-That trick is part of the solution.  
-The next trick is a **basic** feature of JavaScript, ignored by many but powerful: **Hoisting**.  
+That trick is part of the solution. The next trick is a **basic** feature of JavaScript, ignored by many but powerful: **Hoisting**.  
 Basically, what JavaScript says is: 
   > *it does not matter where you put your objects, if I find a declaration I'll evaluate it first of all*.   
 
-So, keep in mind that JavaScript hoists declarations (not initializations).  
-At this point, the idea is to inject the declaration of a new object named `history` with a length major of `1337`. 
-In this way it will be hoisted and will overwrite the existing `history` object with the new one created and will pass the conditional statement.
+So, keep in mind that JavaScript hoists declarations (not initializations). At this point, the idea is to inject the declaration of a new object named `history` with a length as big as `1337`. In this way it will be hoisted and will overwrite the existing `history` object with the new one created and will pass the conditional statement.
 
-Now the question is: *what's the right object to use?*  
-The only object able to include *declaration* and *initialization* in one statement is the **Function**. 
+Now the question is: *what's the right object to use?* The only object able to include *declaration* and *initialization* in one statement is the **Function**. 
 In fact, one of the possible methods to define a new function is named *Function Declaration* and use the following syntax:
 
 
@@ -826,17 +817,10 @@ The full **2704 characters** solution is:
 function history(L,o,r,e,m,I,p,s,u,m,i,s,s,i,m,p,l,y,d,u,m,m,y,t,e,x,t,o,f,t,h,e,p,r,i,n,t,i,n,g,a,n,d,t,y,p,e,s,e,t,t,i,n,g,i,n,d,u,s,t,r,y,L,o,r,e,m,I,p,s,u,m,h,a,s,b,e,e,n,t,h,e,i,n,d,u,s,t,r,y,s,s,t,a,n,d,a,r,d,d,u,m,m,y,t,e,x,t,e,v,e,r,s,i,n,c,e,t,h,e,s,w,h,e,n,a,n,u,n,k,n,o,w,n,p,r,i,n,t,e,r,t,o,o,k,a,g,a,l,l,e,y,o,f,t,y,p,e,a,n,d,s,c,r,a,m,b,l,e,d,i,t,t,o,m,a,k,e,a,t,y,p,e,s,p,e,c,i,m,e,n,b,o,o,k,I,t,h,a,s,s,u,r,v,i,v,e,d,n,o,t,o,n,l,y,f,i,v,e,c,e,n,t,u,r,i,e,s,b,u,t,a,l,s,o,t,h,e,l,e,a,p,i,n,t,o,e,l,e,c,t,r,o,n,i,c,t,y,p,e,s,e,t,t,i,n,g,r,e,m,a,i,n,i,n,g,e,s,s,e,n,t,i,a,l,l,y,u,n,c,h,a,n,g,e,d,I,t,w,a,s,p,o,p,u,l,a,r,i,s,e,d,i,n,t,h,e,s,w,i,t,h,t,h,e,r,e,l,e,a,s,e,o,f,L,e,t,r,a,s,e,t,s,h,e,e,t,s,c,o,n,t,a,i,n,i,n,g,L,o,r,e,m,I,p,s,u,m,p,a,s,s,a,g,e,s,a,n,d,m,o,r,e,r,e,c,e,n,t,l,y,w,i,t,h,d,e,s,k,t,o,p,p,u,b,l,i,s,h,i,n,g,s,o,f,t,w,a,r,e,l,i,k,e,A,l,d,u,s,P,a,g,e,M,a,k,e,r,i,n,c,l,u,d,i,n,g,v,e,r,s,i,o,n,s,o,f,L,o,r,e,m,I,p,s,u,m,I,t,i,s,a,l,o,n,g,e,s,t,a,b,l,i,s,h,e,d,f,a,c,t,t,h,a,t,a,r,e,a,d,e,r,w,i,l,l,b,e,d,i,s,t,r,a,c,t,e,d,b,y,t,h,e,r,e,a,d,a,b,l,e,c,o,n,t,e,n,t,o,f,a,p,a,g,e,w,h,e,n,l,o,o,k,i,n,g,a,t,i,t,s,l,a,y,o,u,t,T,h,e,p,o,i,n,t,o,f,u,s,i,n,g,L,o,r,e,m,I,p,s,u,m,i,s,t,h,a,t,i,t,h,a,s,a,m,o,r,e,o,r,l,e,s,s,n,o,r,m,a,l,d,i,s,t,r,i,b,u,t,i,o,n,o,f,l,e,t,t,e,r,s,a,s,o,p,p,o,s,e,d,t,o,u,s,i,n,g,C,o,n,t,e,n,t,h,e,r,e,c,o,n,t,e,n,t,h,e,r,e,m,a,k,i,n,g,i,t,l,o,o,k,l,i,k,e,r,e,a,d,a,b,l,e,E,n,g,l,i,s,h,M,a,n,y,d,e,s,k,t,o,p,p,u,b,l,i,s,h,i,n,g,p,a,c,k,a,g,e,s,a,n,d,w,e,b,p,a,g,e,e,d,i,t,o,r,s,n,o,w,u,s,e,L,o,r,e,m,I,p,s,u,m,a,s,t,h,e,i,r,d,e,f,a,u,l,t,m,o,d,e,l,t,e,x,t,a,n,d,a,s,e,a,r,c,h,f,o,r,l,o,r,e,m,i,p,s,u,m,w,i,l,l,u,n,c,o,v,e,r,m,a,n,y,w,e,b,s,i,t,e,s,s,t,i,l,l,i,n,t,h,e,i,r,i,n,f,a,n,c,y,V,a,r,i,o,u,s,v,e,r,s,i,o,n,s,h,a,v,e,e,v,o,l,v,e,d,o,v,e,r,t,h,e,y,e,a,r,s,s,o,m,e,t,i,m,e,s,b,y,a,c,c,i,d,e,n,t,s,o,m,e,t,i,m,e,s,o,n,p,u,r,p,o,s,e,i,n,j,e,c,t,e,d,h,u,m,o,u,r,a,n,d,t,h,e,l,i,k,e,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_)$&prompt(1)
 ```
 
-
-
 ### Background Info
-The maximum length of the `window.history` object is limited to **50** and cannot be increased.    
-`Function Hoisting` is explained here: http://elegantcode.com/2011/03/24/basic-javascript-part-12-function-hoisting/.  
-Despite other browsers, Firefox doesn't hoist function declarations in blocks. This behaviour is explained here: http://statichtml.com/2011/spidermonkey-function-hoisting.html. 
-
+The maximum length of the `window.history` object is limited to **50** and cannot be increased. `Function Hoisting` is explained here: http://elegantcode.com/2011/03/24/basic-javascript-part-12-function-hoisting/. Despite other browsers, Firefox doesn't hoist function declarations in blocks. This behaviour is explained here: http://statichtml.com/2011/spidermonkey-function-hoisting.html. 
 
 [history API]: http://www.whatwg.org/specs/web-apps/current-work/multipage/history.html
-
-
 
 [Level 0]: http://prompt.ml/0
 [Level 1]: http://prompt.ml/1
