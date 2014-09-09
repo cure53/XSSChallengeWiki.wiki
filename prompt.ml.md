@@ -10,7 +10,7 @@ A complex 16-Level XSS Challenge, held in summer 2014 (+1 Hidden Level)
  
   - Chrome (Latest version)
   - Firefox (Latest version)
-  - Internet Explorer 10 or 11
+  - Internet Explorer 10 or edge(in IE10 compatibility view)
  
 * The shorter the payload the better it is!
  
