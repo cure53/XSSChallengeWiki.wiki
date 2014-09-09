@@ -131,13 +131,12 @@ This **25 characters** length solution works in all browsers:
 ### Background Info
 
 Although the character sequence `--!>` raises a `Parse error`, the [HTML Specifications] defines the tokenization that switches the character sequence to [Comment end bang state], which makes it an alternative to end a comment:
-> 12.2.4.50 Comment end state
-U+0021 EXCLAMATION MARK (!): 
-Parse error. Switch to the comment end bang state.
+> 12.2.4.50 Comment end state,
+>> U+0021 EXCLAMATION MARK (!): Parse error. Switch to the comment end bang state.
 
-> 12.2.4.51 Comment end bang state
-U+003E GREATER-THAN SIGN (>):
-Switch to the data state. Emit the comment token.
+
+> 12.2.4.51 Comment end bang state,
+>> U+003E GREATER-THAN SIGN (>): Switch to the data state. Emit the comment token.
 
 To conclude, comments are special in almost any language. This does not exclude HTML of course:
  
