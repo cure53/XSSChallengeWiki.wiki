@@ -131,10 +131,12 @@ This **25 characters** length solution works in all browsers:
 ### Background Info
 
 Although the character sequence `--!>` raises a `Parse error`, the [HTML Specifications] defines the tokenization that switches the character sequence to [Comment end bang state], which makes it an alternative to end a comment:
-> U+0021 EXCLAMATION MARK (!)
+> 12.2.4.50 Comment end state
+U+0021 EXCLAMATION MARK (!): 
 Parse error. Switch to the comment end bang state.
 
-> U+003E GREATER-THAN SIGN (>)
+> 12.2.4.51 Comment end bang state
+U+003E GREATER-THAN SIGN (>):
 Switch to the data state. Emit the comment token.
 
 To conclude, comments are special in almost any language. This does not exclude HTML of course:
@@ -201,7 +203,7 @@ function escape(input) {
  
 ### Solutions
 
-One way to do it is to trick the element into thinking it's an image-input. We simply set the `type` to `image` due to the fact that the `type` afterwards (second attribute) cannot not override the previous one, as [HTML Specifications] states:
+One way to do it is to trick the element into thinking it's an image-input. We simply set the `type` to `image` due to the fact that the `type` after (second attribute) cannot override the previous one, as [HTML Specifications] states:
 
 > When the user agent leaves the attribute name state (and before emitting the tag token, if appropriate), the complete attribute's name must be compared to the other attributes on the same token; if there is already an attribute on the token with the exact same name, then this is a parse error and the new attribute must be removed from the token.
 
@@ -209,9 +211,8 @@ One way to do it is to trick the element into thinking it's an image-input. We s
 Then we can assign a `src` and then use an error handler:
 
 ```html
-"type=image
-src=x"onerror
-="prompt(1)
+"type=image src onerror
+=prompt(1)
 ```
 
 But as we haved already learned, in MSIE we can use `onresize` and things will smoothly get much shorter.
