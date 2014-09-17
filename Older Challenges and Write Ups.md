@@ -42,7 +42,7 @@ The following list is meant to provide links to older XSS challenges and the res
 * Roman's crazy hard XSS Challenge Number 1
  + http://xss-shafigullin-pro.appspot.com/s01
 * Roman's crazy hard XSS Challenge Number 2
- + http://xss-shafigullin-pro.appspot.com/s02
+ + http://xss-shafigullin-pro.appspot.com/s02.html
 * mala's jQueyr XSS challenge
  + http://ma.la/xssq/q.cgi
 * @webtonull XSSMas Challenge
