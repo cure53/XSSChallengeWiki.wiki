@@ -56,4 +56,5 @@ The following list is meant to provide links to older XSS challenges and the res
  + http://www.businessinfo.co.uk/labs/jslr/jslr.php
  + http://blog.spiderlabs.com/2013/09/modsecurity-xss-evasion-challenge-results.html
  + http://xssgame.vulnerable.pl/index.php
+ + http://www.domxss.com/domxss/domxss.php
 
