@@ -11,7 +11,7 @@ Over the course of the challenge, numerous hints were given out. Let's have a lo
 * An image was published. [Here](http://s10.postimg.org/gvrtr99cp/hint.png). It was a classic riddle resolving to Tab + Angular + Data + Control. So many people thought the challenge has to do with AngularJS. And hell did we laugh. Oh my :D
 * A tweet was pushed, saying `'m'+(!!''+'')[003]+0x81b9c` - which is JavaScript, once executed pointing directly at the ID of an MSDN site describing TDC
 
-So, if it wasn't clear by now: you were supposed to use the Tabular Data Control available in older document-modes of Internet Explorer :) This feature is amazing and allows you to grab data from arbitrary domains - as long as the first bytes of the response body of the requested data contain a certain character sequence that permits the access. Check the docs - it's fairly easy to implement and test. Alright!
+So, if it wasn't clear by now: you were supposed to use the [Tabular Data Control](http://msdn.microsoft.com/en-us/library/ms531358%28v=vs.85%29.aspx) available in older document-modes of Internet Explorer :) This feature is amazing and allows you to grab data from arbitrary domains - as long as the first bytes of the response body of the requested data contain a certain [character sequence](http://msdn.microsoft.com/en-us/library/ms531356%28v=vs.85%29.aspx#Relaxing_TDC_Security) that permits the access. Check the docs - it's fairly easy to implement and test. Alright!
 
 We created a model solution too - which you can see here. It's not optimized in any way but shows quite clearly how everything worked. For those slightly slower ones amongst our fellow readers: The code is annotated a bit to describe what it does! Yay!
 
