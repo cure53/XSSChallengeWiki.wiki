@@ -939,7 +939,7 @@ function history(L,o,r,e,m,I,p,s,u,m,i,s,s,i,m,p,l,y,d,u,m,m,y,t,e,x,t,o,f,t,h,e
 ```
 
 ### Background Info
-The maximum length of the `window.history` object is limited to **50** and cannot be increased. `Function Hoisting` is explained here: 
+The maximum length of the `window.history` object is limited to **50** and cannot be increased. So, in no way can this be used for this challenge. The key feature to solve the challenge, the so called *Function Hoisting* is explained here: 
 
 http://elegantcode.com/2011/03/24/basic-javascript-part-12-function-hoisting/. 
 
