@@ -1,17 +1,34 @@
 # prompt.ml
 
 A complex 16-Level XSS Challenge, held in summer 2014 (+1 Hidden Level)
- 
- 
+
+## Index 
+
+* [Level 0](#level-0)
+* [Level 1](#level-1)
+* [Level 2](#level-2)
+* [Level 3](#level-3)
+* [Level 4](#level-4)
+* [Level 5](#level-5)
+* [Level 6](#level-6)
+* [Level 7](#level-7)
+* [Level 8](#level-8)
+* [Level 9](#level-9)
+* [Level 10](#level-10)
+* [Level 11](#level-11)
+* [Level 12](#level-12)
+* [Level 13](#level-13)
+* [Level 14](#level-14)
+* [Level 15](#level-15)
+* [Hidden Level](##hidden-level)
+
 ## Rules
 * Call `prompt(1)` to win!
 * Run the payload without user interaction
 * The payload must render in at least one of these browsers:
- 
   - Chrome (Latest version)
   - Firefox (Latest version)
   - Internet Explorer 10 or newer versions (in IE10 compatibility view)
- 
 * Each level has solutions for at least two browsers
 * The shorter the payload the better it is!
  
@@ -45,7 +62,9 @@ Not too well-known is however, that MSIE, once loaded in IE10 document mode, fir
 The `resize`-event is special on MSIE 10 and older - but not on MSIE 11. What makes it special is the fact that it fires for most HTML elements without any user interaction. While useless in most cases, it makes this event particularly interesting for very short XSS vectors as it allows turning attribute-injections into XSS without user interaction. At least on MSIE10 and older.
  
 More info: http://msdn.microsoft.com/en-us/library/ie/ms536959%28v=vs.85%29.aspx
- 
+
+* [Top](#index)
+
 ## [Level 1]
  
 Level 1 requires to bypass a simple stripping mechanism borrowed from ExtJS library. The simple regular expression can be bypassed simply by removing the trailing `>` character. Furthermore, to force the browser to render the attack vector, it is required a trailing space or a line break. The shortest solution is **22 characters** in length and is working in all tested browsers.
@@ -70,6 +89,8 @@ function escape(input) {
 ### Background Info
 
 Nothing special here, just standard features that make for a good and short vector.
+
+* [Top](#index)
  
 ## [Level 2]
  
@@ -109,6 +130,8 @@ or more specific
 ### Background Info
 
 The magic of this level's solution is once again caused by SVG. This time not only because it is useful to shorten the attack vector but also due to its XML-ish nature. This means that once we use entities inside an SVG's `<script>` element (or any other CDATA element), they will be parsed as if they were used in canonical representation. Therefore, to bypass the filter, the solution is to call `prompt(1)` with the open parenthesis char `(` encoded, i.e. `&#x28` or even shorter `&#40`. One can also use `&lpar;` of course.
+
+* [Top](#index)
  
 ## [Level 3]
  
@@ -117,7 +140,6 @@ Level 3 requires to break out the input from an HTML comment structure. It'd be 
 > "...  the comment must be ended by the three character sequence U+002D HYPHEN-MINUS, U+002D HYPHEN-MINUS, U+003E GREATER-THAN SIGN (-->)."
  
 But, as it was first noted in 2012, HTML5 comments are a little bit special. Not only `-->` but also the character sequence `--!>` has the ability to close comments and thereby it possible to bypass this filter as well.
- 
  
 ### Code
 ```javascript
@@ -148,6 +170,8 @@ Although the character sequence `--!>` raises a `Parse error`, the [HTML Specifi
 
 To conclude, comments are special in almost any language. This does not exclude HTML of course:
  
+* [Top](#index)
+
 ## [Level 4]
  
 Level 4 requires us to bypass the regular expression to submit an external request to execute the JavaScript. However the fundamental problem with the escape function is that it decodes the user supplied input by using `decodeURIComponent` function. In this case we can trick the browser into believing that the prompt.ml part belongs to the basic authentication part of the URL i.e. `http://user:password/@attacker.com` by supplying `%2f` which would be decoded to `/` because of the `decodeURIComponent` function hence the complete url will become **http://prompt.ml%2f@attacker.com**.
@@ -184,6 +208,8 @@ The trick to solve the level with 17 characters only lies hidden in a transforma
 ### Background Info
  
 While the first part of the solution for this level is easy to find, using protocol relative URLs and incomplete HTTP Basic Authentication, the Unicode trick was the hard part. As can be seen, the ways how browsers treat Unicode in URLs and especially domains is quirky and offers a large playground for attacks and obfuscation.
+
+* [Top](#index)
  
 ## [Level 5]
  
