@@ -1,6 +1,6 @@
 ## Intro
 
-This is the write-up for the Cure53 X-Mas Challenge 2013. The task of this challenge was to inject some HTML into a vulnerable site, bypass a naive filter while doing so and use the injected code to bypass the SOP and fetch data from a different domain. Nothing easier than that right? Well - if you know how than it actually is quite easy :)
+This is the write-up for the [Cure53 X-Mas Challenge 2013](https://cure53.de/xmas2013/). The task of this challenge was to inject some HTML into a vulnerable site, bypass a naive filter while doing so and use the injected code to bypass the SOP and fetch data from a different domain. Nothing easier than that right? Well - if you know how than it actually is quite easy :)
 
 Over the course of the challenge, numerous hints were given out. Let's have a look at the most important ones!
 
