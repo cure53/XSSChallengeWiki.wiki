@@ -464,7 +464,9 @@ p'rompt(1)
 None so far, this level was a classic puzzle challenge and no browser quirks were used here.  
  
 ## [Level 11]
- 
+
+Level 11 allows us to inject directly into what will be the body of a script element. However, before doing so, the string we can influence experiences heavy filtering and we cannot inject any operators or other language elements that would allow for easy concatenation and payload injection. The trick here is to use an operator, that is alphanumeric - so an operator that doesn't require us to use the banned special characters. Well. There is a bunch of these and one we can utilize here. The `in` operator. 
+
 ### Code
 ```javascript
 function escape(input) {
@@ -512,7 +514,7 @@ same story with alert(1)in"test":
 TypeError: Cannot use 'in' operator to search for 'undefined' in test
 ```
 
-but we don’t care because our alert runs first.
+but we don’t care because our prompt call executes first.
  
 ## [Level 12]
 Level 12 is similar to level 10 but the regular expressions used for filtering are different. The first real challenge is to deal with the `encodeURIComponent` instruction. Using this function, characters like `/`, `=`, `?`, etc. are getting URL encoded and therefore most of attack vectors are no longer usable. Anyway, dots and parentheses aren't encoded and they are good to create a working attack vector using the JavaScript function `toString()`.
