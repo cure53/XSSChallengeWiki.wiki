@@ -226,7 +226,7 @@ But as we have already learned, in MSIE we can use `onresize` and things will sm
  
 ### Background Info
 
-Nothing too special here. Just keep in mind: There are pitfalls in regular expression everywhere. Sometimes, by turning an input into an image-input, we can turn a hard-to exploit XSS vulnerability into something that executes without user interaction. Think `type="hidden"` for example.
+Nothing too special here. Just keep in mind: There are pitfalls in regular expressions in many places. Sometimes, by turning an input into an image-input, we can turn a hard-to exploit XSS vulnerability into something that executes without user interaction. Think `type="hidden"` for example.
  
 ## [Level 6]
  
@@ -488,7 +488,7 @@ function escape(input) {
  
 ### Solutions
 
-**15 chars**
+The following is a **15 character** solution that simply wraps the payload in parenthesis and connects it to the output using the `in` operator. Elegant and simple.
 
 ```
 "(prompt(1))in"
@@ -504,18 +504,16 @@ function escape(input) {
  
 ### Background Info
 
-"test"(alert(1)) doesn’t show pursing error, only returns runtime exception:
+It's interesting to note, that the code `"test"(alert(1))` doesn't yield any parsing errors, but only returns a runtime exception. So, technically we can execute invalid code using this trick - and the error is thrown after the actual execution:
 ```
 TypeError: string is not a function
 ```
 
-same story with alert(1)in"test":
+Same story with `alert(1)in"test"`:
 ```
 TypeError: Cannot use 'in' operator to search for 'undefined' in test
 ```
 
-but we don’t care because our prompt call executes first.
- 
 ## [Level 12]
 Level 12 is similar to level 10 but the regular expressions used for filtering are different. The first real challenge is to deal with the `encodeURIComponent` instruction. Using this function, characters like `/`, `=`, `?`, etc. are getting URL encoded and therefore most of attack vectors are no longer usable. Anyway, dots and parentheses aren't encoded and they are good to create a working attack vector using the JavaScript function `toString()`.
  
