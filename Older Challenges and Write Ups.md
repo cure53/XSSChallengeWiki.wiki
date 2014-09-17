@@ -2,9 +2,9 @@
 
 The following list is meant to provide links to older XSS challenges and the respective write-ups.
 
-* So yout hink you can dance?
+* So you think you can dance?
  + http://kotowicz.net/java/java.html
-* alert(1) to win [
+* alert(1) to win
  + http://escape.alf.nu/
  + http://www.pwntester.com/blog/2014/01/06/escape-alf-nu-xss-challenges-write-ups-part-148/
  + http://www.pwntester.com/blog/2014/01/08/escape-alf-nu-xss-challenges-write-ups-part-257/
