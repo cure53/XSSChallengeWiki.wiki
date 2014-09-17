@@ -63,7 +63,7 @@ The `resize`-event is special on MSIE 10 and older - but not on MSIE 11. What ma
  
 More info: http://msdn.microsoft.com/en-us/library/ie/ms536959%28v=vs.85%29.aspx
 
-* [Top](#index)
+» [Top](#index)
 
 ## [Level 1]
  
@@ -90,8 +90,8 @@ function escape(input) {
 
 Nothing special here, just standard features that make for a good and short vector.
 
-* [Top](#index)
- 
+» [Top](#index)
+
 ## [Level 2]
  
 Level 2 introduces an interesting filter: all open parenthesis and equal signs are blocked.
@@ -131,7 +131,7 @@ or more specific
 
 The magic of this level's solution is once again caused by SVG. This time not only because it is useful to shorten the attack vector but also due to its XML-ish nature. This means that once we use entities inside an SVG's `<script>` element (or any other CDATA element), they will be parsed as if they were used in canonical representation. Therefore, to bypass the filter, the solution is to call `prompt(1)` with the open parenthesis char `(` encoded, i.e. `&#x28` or even shorter `&#40`. One can also use `&lpar;` of course.
 
-* [Top](#index)
+» [Top](#index)
  
 ## [Level 3]
  
@@ -169,8 +169,8 @@ Although the character sequence `--!>` raises a `Parse error`, the [HTML Specifi
 >> U+003E GREATER-THAN SIGN (>): Switch to the data state. Emit the comment token.
 
 To conclude, comments are special in almost any language. This does not exclude HTML of course:
- 
-* [Top](#index)
+
+» [Top](#index)
 
 ## [Level 4]
  
@@ -209,8 +209,8 @@ The trick to solve the level with 17 characters only lies hidden in a transforma
  
 While the first part of the solution for this level is easy to find, using protocol relative URLs and incomplete HTTP Basic Authentication, the Unicode trick was the hard part. As can be seen, the ways how browsers treat Unicode in URLs and especially domains is quirky and offers a large playground for attacks and obfuscation.
 
-* [Top](#index)
- 
+» [Top](#index)
+
 ## [Level 5]
  
 In level 5 we have to bypass a regular expression that attempts to block event handlers and the closing bracket ">" so that we cannot close the existing input tag to execute JavaScript. The good thing here is that we can easily escape the current attribute. Another fundamental problem with the regular expression is that it fails to handle multi-line input, i.e. `U+000A LINE FEED (LF)` and `U+000C FORM FEED (FF)`, which are also attribute separators.
@@ -253,6 +253,8 @@ But as we have already learned, in MSIE we can use `onresize` and things will sm
 ### Background Info
 
 Nothing too special here. Just keep in mind: There are pitfalls in regular expressions in many places. Sometimes, by turning an input into an image-input, we can turn a hard-to exploit XSS vulnerability into something that executes without user interaction. Think `type="hidden"` for example.
+
+» [Top](#index)
  
 ## [Level 6]
  
@@ -312,6 +314,8 @@ vbscript:prompt(1)#{"action":1}
 ### Background Info
 
 DOM Clobbering can strike in various situations and is, in case a user can influence a website's HTML, hard to tackle. Most problematic here are two groups of attributes: `name`-attributes and `ID`-attributes. Depending on which HTML they are being used with, an attacker can overwrite properties, disable functions and influence JavaScript business logic. The best way to get around this is not to allow `name`- and `ID`-attributes in user controlled HTML content.
+
+» [Top](#index)
  
 ## [Level 7]
  
@@ -360,7 +364,9 @@ The following is a **34 chars** solution:
  
 ### Background Info
 
-async attribute allows to use not closed script tag for document.write
+The `async` attribute allows to utilize un-closed script elements in case `document.write()` is being used.
+
+» [Top](#index)
  
 ## [Level 8]
  
@@ -418,6 +424,8 @@ The special part here is that in JavaScript, the regular expression to catch new
 [Paragraph Separator]: http://codepoints.net/U+2029
  
 Oh, and we can use HTML comments in JavaScript because... because browsers.
+
+» [Top](#index)
  
 ## [Level 9]
 
@@ -461,6 +469,8 @@ or using async attribute **23 characters**:
 ### Background Info
 
 The special part here is the transformation behavior. Not all Unicode characters have matching representations when casted to capitals - so browsers often tend to simply take a look-alike, best-fit mapping ASCII character instead. There's a fairly large range of characters with this behavior and all browsers do it a bit differently.  
+
+» [Top](#index)
  
 ## [Level 10]
  
@@ -479,7 +489,6 @@ function escape(input) {
 }
 ```
  
- 
 ### Solutions
 This is a *universal*, **10 characters** length, solution:
 ```javascript
@@ -489,6 +498,8 @@ p'rompt(1)
 
 None so far, this level was a classic puzzle challenge and no browser quirks were used here.  
  
+» [Top](#index)
+
 ## [Level 11]
 
 Level 11 allows us to inject directly into what will be the body of a script element. However, before doing so, the string we can influence experiences heavy filtering and we cannot inject any operators or other language elements that would allow for easy concatenation and payload injection. The trick here is to use an operator, that is alphanumeric - so an operator that doesn't require us to use the banned special characters. Well. There is a bunch of these and one we can utilize here. The `in` operator. 
@@ -539,6 +550,8 @@ Same story with `alert(1)in"test"`:
 ```
 TypeError: Cannot use 'in' operator to search for 'undefined' in test
 ```
+
+» [Top](#index)
 
 ## [Level 12]
 Level 12 is similar to level 10 but the regular expressions used for filtering are different. The first real challenge is to deal with the `encodeURIComponent` instruction. Using this function, characters like `/`, `=`, `?`, etc. are getting URL encoded and therefore most of attack vectors are no longer usable. Anyway, dots and parentheses aren't encoded and they are good to create a working attack vector using the JavaScript function `toString()`.
@@ -608,6 +621,8 @@ window.prompt = function(n) {
     n === 1 && parent.postMessage({passed: true, code: JSON.parse(name).input}, '*');
 };
 ```
+
+» [Top](#index)
  
 ## [Level 13]
  
@@ -729,11 +744,12 @@ The magic of this level was in its exotic requirements. We needed to create a pr
  
 [**deprecated** property]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/proto
 [Special replacement patterns]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace#Description
- 
+
+» [Top](#index)
  
 ## [Level 14]
  
-In level 14 we must get across a few restrictions:
+In Level 14 we must get across a few restrictions:
  
 * The code to be executed must work despite being all capitals. Everything is being capitalized no matter what.
 * You can’t load anything from any URI scheme except for: `data:`
@@ -788,6 +804,8 @@ It is however possible to go even further and create a solution that requires **
 ### Background Info
  
 While the Base64-based bypass was essentially a lot of engineering work, the true magic is in the MSIE version of this vector. Note that we bypass the check for `//` by using a Unicode representation of the slash. This and other Unicode characters work for that purpose. It has to be the second character only though. The first must be an actial slash (or solidus). 
+
+» [Top](#index)
 
 ## [Level 15]
  
@@ -844,6 +862,8 @@ In latest Firefox Aurora builds, we can also use the following **35 character** 
 ### Background Info
 
 No additional background info here, the challenge is a classic puzzle. The shortest vector however is interesting as it uses ECMA Script 6 as a shortcut. This however only works in latest Firefox Aurora builds.
+
+» [Top](#index)
  
 ## [Hidden Level]
 To conclude the challenge @filedescriptor placed a hidden level. At first glance, because of the [history API], it seems an `HTML5` challenge but it is not. The goal is to break the conditional statement and, of course, call `prompt(1)`. Furthermore, there is a simple but really effective filter to bypass:
@@ -908,8 +928,6 @@ function escape(input) {
     '.replace('{{injection}}', input);
 }
 ```
-
-
 
 ### Solutions
 The full **2704 characters** solution is:
