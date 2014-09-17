@@ -364,7 +364,7 @@ The following is a **34 chars** solution:
  
 ### Background Info
 
-The `async` attribute allows to utilize un-closed script elements in case `document.write()` is being used.
+The `async` attribute allows to utilize un-closed script elements. So this works in MSIE - a very useful trick: `<script src="test.js" async>`
 
 » [Top](#index)
  
