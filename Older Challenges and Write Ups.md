@@ -23,6 +23,7 @@ The following list is meant to provide links to older XSS challenges and the res
  + https://hack.me/101575/bypass-blacklist-based-waf-challenge.html
 * Blacklist WAF Bypass Challenge 2
  + https://hack.me/101705/rhainfosec-xss-challenge-2.html
+ + http://d.hatena.ne.jp/masa141421356/20140617/1403016848
 * @avlidienbrunn XSS challenge 1 
  + http://avlidienbrunn.se/xsschallenge/
  + http://avlidienbrunn.se/xsschallenge/solvers.txt
@@ -30,13 +31,16 @@ The following list is meant to provide links to older XSS challenges and the res
  + http://avlidienbrunn.se/xsschallenge2
 * Cure53 Easter Challenge '13	
  + http://cure53.de/easter/
-* Roman's crazy hard XSS Challenmhe Number 1
+ + http://cure53.de/easter-writeup/
+* Roman's crazy hard XSS Challenge Number 1
  + http://xss-shafigullin-pro.appspot.com/s01
-* Roman's crazy hard XSS Challenmhe Number 2
+* Roman's crazy hard XSS Challenge Number 2
  + http://xss-shafigullin-pro.appspot.com/s02
 * mala's jQueyr XSS challenge
  + http://ma.la/xssq/q.cgi
+* @webtonull XSSMas Challenge
  + http://research.insecurelabs.org/xssmas/
+ + http://research.insecurelabs.org/xssmas/solutions.html
 * And even more challenges...
  + http://pagebox.herokuapp.com/
  + http://www.businessinfo.co.uk/labs/jslr/jslr.php
