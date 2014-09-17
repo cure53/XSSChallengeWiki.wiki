@@ -40,6 +40,7 @@ The following list is meant to provide links to older XSS challenges and the res
 * Mario's XSSMe Challenge
  + http://html5sec.org/xssme.php
  + http://xssme.html5sec.org/xssme2?xss=
+ + http://d.hatena.ne.jp/masa141421356/20120612
 * Roman's crazy hard XSS Challenge Number 1
  + http://xss-shafigullin-pro.appspot.com/s01
 * Roman's crazy hard XSS Challenge Number 2
