@@ -32,6 +32,9 @@ The following list is meant to provide links to older XSS challenges and the res
 * Cure53 Easter Challenge '13	
  + http://cure53.de/easter/
  + http://cure53.de/easter-writeup/
+* Cure53 Cookie Challenge
+ + http://heideri.ch/biscuit/
+ + http://heideri.ch/biscuit/results
 * Roman's crazy hard XSS Challenge Number 1
  + http://xss-shafigullin-pro.appspot.com/s01
 * Roman's crazy hard XSS Challenge Number 2
