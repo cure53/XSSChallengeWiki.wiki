@@ -895,9 +895,11 @@ function history(L,o,r,e,m,I,p,s,u,m,i,s,s,i,m,p,l,y,d,u,m,m,y,t,e,x,t,o,f,t,h,e
 
 ### Background Info
 The maximum length of the `window.history` object is limited to **50** and cannot be increased. `Function Hoisting` is explained here: 
+
 http://elegantcode.com/2011/03/24/basic-javascript-part-12-function-hoisting/. 
 
-Despite other browsers behaviors, Firefox doesn't "hoist" function declarations in blocks. This behaviour is explained here: 
+Despite other browsers' behaviors, Firefox doesn't "hoist" function declarations in blocks. This behaviour is explained here: 
+
 http://statichtml.com/2011/spidermonkey-function-hoisting.html. 
 
 [history API]: http://www.whatwg.org/specs/web-apps/current-work/multipage/history.html
