@@ -35,6 +35,8 @@ The following list is meant to provide links to older XSS challenges and the res
 * Cure53 Cookie Challenge
  + http://heideri.ch/biscuit/
  + http://heideri.ch/biscuit/results
+* Cure53 Xmas Challenge 2010
+ + http://heideri.ch/xmas2
 * Roman's crazy hard XSS Challenge Number 1
  + http://xss-shafigullin-pro.appspot.com/s01
 * Roman's crazy hard XSS Challenge Number 2
