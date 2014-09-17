@@ -41,6 +41,8 @@ The following list is meant to provide links to older XSS challenges and the res
 * @webtonull XSSMas Challenge
  + http://research.insecurelabs.org/xssmas/
  + http://research.insecurelabs.org/xssmas/solutions.html
+* @webtonull XSS Challenge
+ + http://research.insecurelabs.org/helmet.js/
 * And even more challenges...
  + http://pagebox.herokuapp.com/
  + http://www.businessinfo.co.uk/labs/jslr/jslr.php
