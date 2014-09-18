@@ -5,6 +5,7 @@
 
 ## Prompt.ml
 * [Prompt.ml](https://github.com/cure53/xss-challenge-wiki/wiki/prompt.ml) The prompt(1) Challenge
+
 ## Kcal.pw Puzzles
 * [Puzzle 1](https://github.com/cure53/xss-challenge-wiki/wiki/Puzzle-1-on-kcal.pw)
 * [Puzzle 2](https://github.com/cure53/xss-challenge-wiki/wiki/Puzzle-2-on-kcal.pw)
