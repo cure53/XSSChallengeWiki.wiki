@@ -4,7 +4,7 @@ We received an astounding amount of 299784 requests. Yes, many people were fuzzi
 
 Now, let's have a look at the winning solution and the dissect, how it works - and what I actually wanted the contestants to do. The winner is... @shafigullin! Second place goes to @thewildcat, congratulations, gentlemen! @shafigullin was first to submit a solution that is 37 characters in length. And here it is, the winning vector of fame and glory:
 
-http://cure53.de/easter?a=<x&d='onload=~&e=;alert(~1e25)<!--
+[http://cure53.de/easter?a=<x&d='onload=~&e=;alert%28~1e25%29<!--](http://cure53.de/easter?a=<x&d='onload=~&e=;alert%28~1e25%29<!--)
 
 Here's how I counted:
 
