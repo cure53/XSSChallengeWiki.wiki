@@ -1,5 +1,5 @@
 ## XSS Challenge Wiki 
-* [Home](https://github.com/cure53/xss-challenge-wiki/wiki) Welcome to XSS Challenge Wiki
+* [Index](https://github.com/cure53/xss-challenge-wiki/wiki)
 * [Older Challenges and Write Ups] (https://github.com/cure53/xss-challenge-wiki/wiki/Older-Challenges-and-Write-Ups)
 
 
