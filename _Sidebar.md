@@ -4,8 +4,7 @@
 
 
 ## Prompt.ml
-* [Prompt.ml](https://github.com/cure53/xss-challenge-wiki/wiki/prompt.ml) prompt(1) to Win in 16 levels
-
+* [Prompt.ml](https://github.com/cure53/xss-challenge-wiki/wiki/prompt.ml) The prompt(1) Challenge
 ## Kcal.pw Puzzles
 * [Puzzle 1](https://github.com/cure53/xss-challenge-wiki/wiki/Puzzle-1-on-kcal.pw)
 * [Puzzle 2](https://github.com/cure53/xss-challenge-wiki/wiki/Puzzle-2-on-kcal.pw)
@@ -14,4 +13,5 @@
 * [Mini Puzzle 2](https://github.com/cure53/xss-challenge-wiki/wiki/Mini-Puzzle-2-on-kcal.pw) *TBD*
 
 ## Cure53 Challenges
+* [Easter Challenge '13](https://github.com/cure53/xss-challenge-wiki/wiki/Cure53-Easter-Challenge-%2713)
 * [X Mas Challenge '13](https://github.com/cure53/xss-challenge-wiki/wiki/Cure53-X-Mas-Challenge-'13)
