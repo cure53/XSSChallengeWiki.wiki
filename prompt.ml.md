@@ -122,7 +122,7 @@ In the near future we will be able to use neat and sneaky ES6 code in all browse
 ```html
 <script>eval.call`${'prompt\x281)'}`</script>
 ```
-Or more specificically:
+Or more specifically:
 ```html
 <script>prompt.call`${1}`</script>
 ```
