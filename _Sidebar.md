@@ -10,7 +10,7 @@
 * [Puzzle 1](https://github.com/cure53/xss-challenge-wiki/wiki/Puzzle-1-on-kcal.pw)
 * [Puzzle 2](https://github.com/cure53/xss-challenge-wiki/wiki/Puzzle-2-on-kcal.pw)
 * [Puzzle 3](https://github.com/cure53/xss-challenge-wiki/wiki/Puzzle-3-on-kcal.pw)
-* [Mini Puzzle 1](https://github.com/cure53/xss-challenge-wiki/wiki/Mini-Puzzle-1-on-kcal.pw) *TBD*
+* [Mini Puzzle 1](https://github.com/cure53/xss-challenge-wiki/wiki/Mini-Puzzle-1-on-kcal.pw)
 * [Mini Puzzle 2](https://github.com/cure53/xss-challenge-wiki/wiki/Mini-Puzzle-2-on-kcal.pw) *TBD*
 
 ## Cure53 Challenges
