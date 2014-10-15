@@ -1,7 +1,7 @@
 Intro
 =====
 
-Not only did @avlidienbrunn sponser his neat trick, but he also suggested to add some XSS Jigsaw stuff to make the challenge less boring. As mentioned before, the trick is extremely useful as it can trigger a vector without user interaction. By the way, if you get other neat tricks and don't bother to host a challenge yourself, you are always welcome to ping me(@filedescriptor) for that :)
+Not only did [@avlidienbrunn](https://twitter.com/avlidienbrunn) sponser his neat trick, but he also suggested to add some XSS Jigsaw stuff to make the challenge less boring. As mentioned before, the trick is extremely useful as it can trigger a vector without user interaction. By the way, if you get other neat tricks and don't bother to host a challenge yourself, you are always welcome to ping me ([@filedescriptor](https://twitter.com/filedescriptor)) for that :)
 
 Setup
 =====
