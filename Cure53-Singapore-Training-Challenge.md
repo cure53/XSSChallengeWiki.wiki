@@ -1,4 +1,6 @@
-The challenge is as follows
+### Sources
+
+The challenge source code was given out to the attendees as such:
 
 ```php
 <?php
@@ -29,8 +31,7 @@ echo htmlentities($_GET[$_.!!$_], ENT_QUOTES, 'ISO-8859-1');
 ---------------------------------------------------------------------------------------------------------------------------------------------
 First of all a few hints were given in the comment block, let's solve them first
 
-The Hints
-###
+### The Hints
 
 1. **"The most secure browser online"** with an aeroplane ascii art
 Google search for **"Most Secure Browser"** and you will get to the page of Aviator Browser
@@ -46,8 +47,7 @@ Google search for **"Most Secure Browser"** and you will get to the page of Avia
 
 The hints pointing to the bocu-1 charset which is supported in the Aviator Browser (bocu-1 is not supported on IE/Firefox/Chrome)
 
-The Challenge
-###
+### The Challenge
 
 There are four injection points in this challenge.
 To find out which GET parameters to use, just run the php script without sending any parameters and watch the errors
@@ -82,6 +82,8 @@ From this, the characters that can be used are these characters
 ```
 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNO
 ```
+
+### The Solution
 
 The final injection is 
 ```
