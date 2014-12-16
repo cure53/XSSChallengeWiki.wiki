@@ -35,7 +35,8 @@ The Hints
 Google search for **"Most Secure Browser"** and you will get to the page of Aviator Browser
 
 2. Many in French and one less
-Translate **"many"** to French will give us the word **"beaucoup"** which is pronounced as **"bocu"**
+
+    Translate **"many"** to French will give us the word **"beaucoup"** which is pronounced as **"bocu"**
 **"one less"** in mathematical form means -1 and thus, the hint is pointing to **"bocu-1"** which is a  [http://en.wikipedia.org/wiki/Binary_Ordered_Compression_for_Unicode> unicode charset](http://en.wikipedia.org/wiki/Binary_Ordered_Compression_for_Unicode> unicode charset) 
 
 3. Offset ODA=
