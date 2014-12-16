@@ -39,7 +39,7 @@ Google search for **"Most Secure Browser"** and you will get to the page of Avia
 2. Many in French and one less
 
     Translate **"many"** to French will give us the word **"beaucoup"** which is pronounced as **"bocu"**
-**"one less"** in mathematical form means -1 and thus, the hint is pointing to **"bocu-1"** which is a  [http://en.wikipedia.org/wiki/Binary_Ordered_Compression_for_Unicode> unicode charset](http://en.wikipedia.org/wiki/Binary_Ordered_Compression_for_Unicode> unicode charset) 
+**"one less"** in mathematical form means -1 and thus, the hint is pointing to **"bocu-1"** which is a  [http://en.wikipedia.org/wiki/Binary_Ordered_Compression_for_Unicode](http://en.wikipedia.org/wiki/Binary_Ordered_Compression_for_Unicode)
 
 3. Offset ODA=
 
@@ -52,7 +52,7 @@ The hints pointing to the bocu-1 charset which is supported in the Aviator Brows
 There are four injection points in this challenge.
 To find out which GET parameters to use, just run the php script without sending any parameters and watch the errors
 
-![](https://lh5.googleusercontent.com/YjF1P_-sLcIvTf4vuFV0_Qcj8ldOEZPuO8okF1hmlkVdIGXPfNw-3MMHVLjJCOZg10LoFA=w1415-h562)
+![](https://lh3.googleusercontent.com/QQNWuhRhwmMJBuA29F1zGOmKwYbGHF-1ZxUNPQzTXDEiKsvuTxUcK0wKqUcHJGzbqZqNPaKupQ8=w1920-h936)
 
 The four injection parameters are "0", "1", "2" and "21"
 
@@ -76,7 +76,7 @@ for ($i=0; $i<256; $i++){
 ?>
 ```
 
-![](https://lh3.googleusercontent.com/Kw5tjwCCCVpY72aYM9eH-OfvNo-bKc7-UUmrhCFSGJctvPagFe7zNbJvtPo05845NtW3Vg=w1415-h562)
+![](https://lh5.googleusercontent.com/821Rs7QRG6qVNi5YUdhjcgmQF1rBPdWO41SQP2cNPAQ5fv71WnmxEqi-p33FMQxffNVjAQOY448=w1920-h936)
 
 From this, the characters that can be used are these characters 
 ```
