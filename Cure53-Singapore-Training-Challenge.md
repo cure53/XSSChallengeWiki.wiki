@@ -52,7 +52,7 @@ The hints pointing to the bocu-1 charset which is supported in the Aviator Brows
 There are four injection points in this challenge.
 To find out which GET parameters to use, just run the php script without sending any parameters and watch the errors
 
-![](https://lh3.googleusercontent.com/QQNWuhRhwmMJBuA29F1zGOmKwYbGHF-1ZxUNPQzTXDEiKsvuTxUcK0wKqUcHJGzbqZqNPaKupQ8=w1920-h936)
+![](https://drive.google.com/uc?id=0B_thUFNIy8TdNmF5V0R2SkhTVTQ)
 
 The four injection parameters are "0", "1", "2" and "21"
 
@@ -76,7 +76,7 @@ for ($i=0; $i<256; $i++){
 ?>
 ```
 
-![](https://lh5.googleusercontent.com/821Rs7QRG6qVNi5YUdhjcgmQF1rBPdWO41SQP2cNPAQ5fv71WnmxEqi-p33FMQxffNVjAQOY448=w1920-h936)
+![](https://drive.google.com/uc?id=0B_thUFNIy8TdMHo3MlhUWWtlYnM)
 
 From this, the characters that can be used are these characters 
 ```
