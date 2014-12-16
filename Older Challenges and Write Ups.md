@@ -59,6 +59,8 @@ The following list is meant to provide links to all past XSS challenges and the 
  + http://research.insecurelabs.org/xssmas/solutions.html
 * @webtonull XSS Challenge
  + http://research.insecurelabs.org/helmet.js/
+* Cure53 Singapore-Training Challenge
+ + https://github.com/cure53/xss-challenge-wiki/wiki/Cure53-Singapore-Training-Challenge
 * And even more challenges...
  + http://pagebox.herokuapp.com/
  + http://www.businessinfo.co.uk/labs/jslr/jslr.php
