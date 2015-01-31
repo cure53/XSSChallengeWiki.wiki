@@ -211,7 +211,7 @@ outerHTML=name=URL,f.submit(f.action=all[69]+"?charset=iso-2022-jp&
 <script>\u2028location=name+',alert('+/'\\w+'/.exec(all[6].text)+')'")
 ```
 
-Masato uses a trick to simulate an upload that is only possible in MSIE - an injection to the name attribute allowing for what could be called a client-side request header injection. After that, the ISO-2022-JP is used to create crimson HTML (again, also possible in MSIE only) and builds an SVG to extract and alert the token. Elegant, deadly, and the winning vector of this challenge!
+Masato uses a trick to simulate an upload that is only possible in MSIE - an injection to the name attribute allowing for what could be called a client-side request header injection. After that, the ISO-2022-JP is used to create crimson HTML (again, also possible in MSIE only) and builds an SVG to extract and alert the token. In addition, the sandbox is bypassed by abusing the MSIE XSS Filter! Elegant, deadly, and the winning vector of this challenge!
 
 URL: http://tinyurl.com/kzlqr33
 
@@ -272,7 +272,7 @@ https://cure53.de/xmas2014/?PHN2ZyBvbmxvYWQ9QT1zZXRJbnRlcnZhbCgnIicrKGw9bG9jYXRp
 alert(response.split("'")[9].trim())
 ```
 
-Gábor's approach was mind blowing for us as he used a completely different and unexpected technique. He abused the fact that MSIE accepts HTTP headers separated by 0x0A only. Based on that, he injects a CORS header alongside a P3P header into the alpudo page, thereby simply bypassing our sandbox. Amazing!
+Gábor's approach was mind blowing for us as he used a completely different and unexpected technique. Although the _header_ function of PHP strips off the common CRLF characters, he abused the fact that MSIE accepts HTTP headers separated by 0x0A only. Based on that, he injects a CORS header alongside a P3P header into the alpudo page, thereby simply bypassing our sandbox. Amazing!
 
 URL: http://goo.gl/LNV68f
 
