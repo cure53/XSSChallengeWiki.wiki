@@ -272,7 +272,7 @@ https://cure53.de/xmas2014/?PHN2ZyBvbmxvYWQ9QT1zZXRJbnRlcnZhbCgnIicrKGw9bG9jYXRp
 alert(response.split("'")[9].trim())
 ```
 
-Gábor's approach was mind blowing for us as he used a completely different and unexpected technique. Although the _header_ function of PHP strips off the common CRLF characters, he abused the fact that MSIE accepts HTTP headers separated by 0x0A only. Based on that, he injects a CORS header alongside a P3P header into the alpudo page, thereby simply bypassing our sandbox. Amazing!
+Gábor's approach was mind blowing for us as he used a completely different and unexpected technique. Although the _header_ function of PHP strips off the common CRLF characters, he abused the fact that MSIE accepts HTTP headers separated by 0x0A only. Based on that, he injects a CORS header alongside a P3P header into the alpudo page, thereby simply bypassing our sandbox. Likewise, he also discovered that the payload can be directly injected into the fake SQL injection point. Amazing!
 
 URL: http://goo.gl/LNV68f
 
@@ -288,7 +288,7 @@ $B.onmouseover=innerHTML='<iframe>';lastChild['contentWindow']['alert'](parentNo
 style=zoom:99 "));a.send(f)
 ```
 
-Ben was the first to solve the challenge. His submission works on both Chrome and Firefox!
+Ben was the first to solve the challenge. His submission works on both Chrome and Firefox! It is also worth mentioning that the submission utilizes style to enlarge the element so that it is more easier to trigger the event.
 
 URL: http://goo.gl/FBVdKi
 
@@ -319,7 +319,7 @@ URL: http://goo.gl/KQVqJ9
 
 The challenge experienced some turbulence because of the question, what kind of user interaction we allow. In fact, we allowed user interaction from the start but only stated in the rules that it's not required. That was not ideal, we should have been more clear with that as, understandably, some contestants were pissed off. 
 
-Another f***up we delivered was not to test the sandbox for the challenge on IE10. But permitted IE10 to be used. And then had to tell people that their solutions are not valid because... we messed this up. We are sorry for that but hope that we managed to save ourselves with some smart rhetorics and a prize update to keep things as fair as possible. So, thanks to those who wasted time on *our* mistakes and still continued playing, you're the real MVP :)
+Another f\*\*\*up we delivered was not to test the sandbox for the challenge on IE10. But permitted IE10 to be used. And then had to tell people that their solutions are not valid because... we messed this up. We are sorry for that but hope that we managed to save ourselves with some smart rhetorics and a prize update to keep things as fair as possible. So, thanks to those who wasted time on *our* mistakes and still continued playing, you're the real MVP :)
 
 We hope everyone had fun. We did, hell, and we learned a lot! 
 Now we hope you did too by reading this write-up :) 
