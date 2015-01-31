@@ -191,7 +191,7 @@ Here is what we did to mess with you:
  * Several people warned us about the SQL injection in our page. That was of course fake. But also useful. Still fake.
  * Then and when, a message would show telling you you're the winner.
  * Several hidden messages were sprayed all over the arena. Some of them had meaning, others were complete bogus. 
- * Alpudo is an anagram op “upload” but we spread the info it's an Italian beverage. Well, we tried and partially succeeded :D
+ * Alpudo is an anagram of “upload” but we spread the info it's an Italian beverage. Well, we tried and partially succeeded :D
  * We messed with the string “дaтотека” so Google translate won't give you back anything useful.
  * We used `history.pushState()` to make it a pain to debug the alpudo page.
  * We replaced certain characters in the charset header with Unicode lookalikes. That drove some people nuts.
@@ -273,7 +273,7 @@ https://cure53.de/xmas2014/?PHN2ZyBvbmxvYWQ9QT1zZXRJbnRlcnZhbCgnIicrKGw9bG9jYXRp
 alert(response.split("'")[9].trim())
 ```
 
-Gábor's approach was mind blowing for us as he used a completely different and unexpected technique. Although the _header_ function of PHP strips off the common CRLF characters, he abused the fact that MSIE accepts HTTP headers separated by 0x0A only. Based on that, he injects a CORS header alongside a P3P header into the alpudo page, thereby simply bypassing our sandbox. Likewise, he also discovered that the payload can be directly injected into the fake SQL injection point. Amazing!
+Gábor's approach was mind blowing for us as he used a completely different and unexpected technique. Although the `header()` function of PHP strips off the common CRLF characters, he abused the fact that MSIE accepts HTTP headers separated by 0x0A only. Based on that, he injects a CORS header alongside a P3P header into the alpudo page, thereby simply bypassing our sandbox. Likewise, he also discovered that the payload can be directly injected into the fake SQL injection point. Amazing!
 
 URL: http://goo.gl/LNV68f
 
@@ -322,7 +322,7 @@ URL: http://goo.gl/KQVqJ9
 
 The challenge experienced some turbulence because of the question, what kind of user interaction we allow. In fact, we allowed user interaction from the start but only stated in the rules that it's not required. That was not ideal, we should have been more clear with that as, understandably, some contestants were pissed off. 
 
-Another f\*\*\*up we delivered was not to test the sandbox for the challenge on IE10. But permitted IE10 to be used. And then had to tell people that their solutions are not valid because... we messed this up. We are sorry for that but hope that we managed to save ourselves with some smart rhetorics and a prize update to keep things as fair as possible. So, thanks to those who wasted time on *our* mistakes and still continued playing, you're the real MVP :)
+Another f\*\*\*up we delivered was not to test the sandbox for the challenge on IE10. But permitted IE10 to be used. And then had to tell people that their solutions are not valid because... we messed this up. We are sorry for that but hope that we managed to save ourselves with some smart rhetoric and a prize update to keep things as fair as possible. So, thanks to those who wasted time on *our* mistakes and still continued playing, you're the real MVP :)
 
 We hope everyone had fun. We did, hell, and we learned a lot! 
 Now we hope you did too by reading this write-up :) 
