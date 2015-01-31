@@ -228,7 +228,7 @@ Pepe made second place in this challenge - only three bytes behind Masato! His s
 
 URL: http://t.co/8lJwsajvvb
 
-### Mathieu Kooiman, 296 bytes, FF35, light user interaction
+### Mathieu Kooiman, 296 bytes, FF35
 
 ```javascript
 https://cure53.de/xmas2014/?it=
