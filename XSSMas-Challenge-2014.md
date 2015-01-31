@@ -1,4 +1,4 @@
-# Cure53 XSSMas Challenge '14 Writeup
+# XSSMas Challenge '14 Writeup
 
 ## Introduction
 
