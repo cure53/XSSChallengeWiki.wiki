@@ -314,6 +314,8 @@ location.href='//a@heideri.ch/alpudo?charset=ISO-2022-JP';};
 </script>
 ```
 
+Note, that the two gentlemen found a way to bypass the JavaScript sandbox on Firefox by using a URL with username (HTTP Basic Auth). This breaks `history.pushState()` and therefore kills the sandbox. A trick that might be of high value one day.
+
 URL: http://goo.gl/KQVqJ9
 
 ## Closing Notes
