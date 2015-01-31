@@ -211,7 +211,7 @@ outerHTML=name=URL,f.submit(f.action=all[69]+"?charset=iso-2022-jp&
 <script>\u2028location=name+',alert('+/'\\w+'/.exec(all[6].text)+')'")
 ```
 
-Masato uses a trick to simulate an upload that is only possible in MSIE - an injection to the name attribute allowing for what could be called a client-side request header injection. After that, the ISO-2022-JP is used to create crimson HTML (again, also possible in MSIE only) and builds an SVG to extract and alert the token. In addition, the sandbox is bypassed by abusing the MSIE XSS Filter! Elegant, deadly, and the winning vector of this challenge!
+Masato uses a trick to simulate an upload that is only possible in MSIE - an injection to the name attribute allowing for what could be called a client-side request header injection. After that, the ISO-2022-JP is used to create crimson HTML (again, also possible in MSIE only) and builds an SVG to extract and alert the token. In addition, the sandbox is bypassed by abusing the MSIE XSS Filter! Also notice that the submission takes advantage of the fake SQL injection point instead of the intended "it" parameter. Elegant, deadly, and the winning vector of this challenge!
 
 URL: http://tinyurl.com/kzlqr33
 
