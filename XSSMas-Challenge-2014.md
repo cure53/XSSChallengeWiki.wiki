@@ -317,10 +317,11 @@ URL: http://goo.gl/KQVqJ9
 
 ## Closing Notes
 
-The challenge experienced some turbulence because of the questions, what kind of user interaction we allow. In fact, we allowed user interaction from the start but only stated in the rules that it's not required. That was not ideal, we should have been more clear with that as, understandably, some contestants were pissed off. 
+The challenge experienced some turbulence because of the question, what kind of user interaction we allow. In fact, we allowed user interaction from the start but only stated in the rules that it's not required. That was not ideal, we should have been more clear with that as, understandably, some contestants were pissed off. 
 
-Another f***up we delivered was not to test the sandbox for the challenge on IE10. But permitted IE10 to be used. And then had to tell people that their solutions are not valid because... we messed up. We are sorry for that but hope that we managed to save ourselves with some smart rhetorics and a prize update to keep things as fair as possible. So, thanks to those who wasted time on our mistakes and still continued playing, you're the real MVP :)
+Another f***up we delivered was not to test the sandbox for the challenge on IE10. But permitted IE10 to be used. And then had to tell people that their solutions are not valid because... we messed this up. We are sorry for that but hope that we managed to save ourselves with some smart rhetorics and a prize update to keep things as fair as possible. So, thanks to those who wasted time on *our* mistakes and still continued playing, you're the real MVP :)
 
-We hope everyone had fun. We did, hell, and we learned a lot! Now we hope you did too by reading this write-up :) 
+We hope everyone had fun. We did, hell, and we learned a lot! 
+Now we hope you did too by reading this write-up :) 
 
 Let us know if you liked it and if we should do it again next year!
