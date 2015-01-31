@@ -1,5 +1,3 @@
-# Cure53 XSSMas Challenge '14 Writeup
-
 ## Introduction
 
 This is the writeup of the Cure53 XSSMas Challenge '14. Shown below is the source code of the challenge arena, a high-level explanation of what steps were necessary to solve it and a list of naughtiness we implemented to make the contestants lives a bit harder and wreak havoc, grief and misery upon all those who dared to participate. 
