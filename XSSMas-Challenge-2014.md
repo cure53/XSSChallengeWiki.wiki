@@ -291,7 +291,7 @@ style=zoom:99 "));a.send(f)
 
 Ben was the first to solve the challenge. His submission works on both Chrome and Firefox! It is also worth mentioning that the submission utilizes style to enlarge the element so that it is more easier to trigger the event.
 
-URL: http://goo.gl/FBVdKi
+URL: http://tinyurl.com/k2vxm47
 
 ### Team Alex Inführ & Rafay Baloch, 573 bytes, F35, requires a click
 
