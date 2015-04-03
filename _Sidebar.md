@@ -12,6 +12,7 @@
 * [Puzzle 3](https://github.com/cure53/xss-challenge-wiki/wiki/Puzzle-3-on-kcal.pw)
 * [Mini Puzzle 1](https://github.com/cure53/xss-challenge-wiki/wiki/Mini-Puzzle-1-on-kcal.pw)
 * [Mini Puzzle 2](https://github.com/cure53/xss-challenge-wiki/wiki/Mini-Puzzle-2-on-kcal.pw) *TBD*
+* [ES6 Challenge](https://github.com/cure53/xss-challenge-wiki/wiki/ES6-Challenge)
 
 ## Cure53 Challenges
 * [Easter Challenge '13](https://github.com/cure53/xss-challenge-wiki/wiki/Cure53-Easter-Challenge-%2713)
