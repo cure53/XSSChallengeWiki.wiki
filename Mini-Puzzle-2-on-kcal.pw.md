@@ -44,7 +44,8 @@ The proof of concept is simple. It simulates the input being matched with the vu
 The following is a complete proof of concept that would generate `alert(1)` on the challenge domain:
 
 ```html
-<form action="http://s30003-101809-vkp.tarentum.hack.me/index.php" method="post">
+<!-- Testing hackme: https://hack.me/101809/mini-xss-php-challenge.html -->
+<form action="http://{SANDBOX}/index.php" method="post">
     <textarea style="display: none" name="xss"></textarea>
 </form>
 <script>
