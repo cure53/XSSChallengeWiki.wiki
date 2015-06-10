@@ -1,7 +1,9 @@
 **URL:**
+
 http://www.shafigullin.pro/s03/
 
 **Original Writeup:**
+
 https://www.linkedin.com/pulse/s03-xss-puzzle-writeup-roman-x-shafigullin
 
 Goal of this challenge was execute alert(secret.token) on challenge domain.
