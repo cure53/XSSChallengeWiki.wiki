@@ -2,7 +2,6 @@
 * [Index](https://github.com/cure53/xss-challenge-wiki/wiki)
 * [Older Challenges and Write Ups] (https://github.com/cure53/xss-challenge-wiki/wiki/Older-Challenges-and-Write-Ups)
 
-
 ## Prompt.ml
 * [Prompt.ml](https://github.com/cure53/xss-challenge-wiki/wiki/prompt.ml) The prompt(1) Challenge
 
@@ -18,3 +17,7 @@
 * [Easter Challenge '13](https://github.com/cure53/xss-challenge-wiki/wiki/Cure53-Easter-Challenge-%2713)
 * [XSSMas Challenge '13](https://github.com/cure53/xss-challenge-wiki/wiki/Cure53-X-Mas-Challenge-'13)
 * [XSSMas Challenge '14](https://github.com/cure53/xss-challenge-wiki/wiki/XSSMas-Challenge-2014)
+
+## Other Challenges
+* [S03 XSS Puzzle](https://github.com/cure53/XSSChallengeWiki/wiki/S03-XSS-Puzzle)
+* [JSON Hijacking Mini-Challenge](https://github.com/cure53/XSSChallengeWiki/wiki/JSON-Hijacking-Mini-Challenge)
