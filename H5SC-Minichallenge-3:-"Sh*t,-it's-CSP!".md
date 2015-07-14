@@ -63,28 +63,6 @@ header('X-Content-Type-Options: nosniff');
      </ol>
      <h3>The Winners</h3>
      <ol>
-        <li>@mage_1868 with unexpected but fully valid 107 bytes! Wow! (9th of July 2015)</li>
-        <li>@stamparm with another 107 characters (9th of July 2015)</li>
-        <li>@kinugawamasato, now also with 107 bytes (9th of July 2015)</li>
-        <li>@en4rab with another 107 bytes (10th of July 2015)</li>
-        <li>@garethheyes from the Scottish Highlands with 107 bytes (11th of July 2015)</li>
-        <li>@cbothamy with only but 115 bytes of payload (10th of July 2015)</li>
-        <li>@vokiel with another 115 bytes (13th of July 2015)</li>
-        <li>@filedescriptor with sensational 127 bytes (9th of July 2015)</li>
-        <li>@freddyb with no more than 127 bytes of glory (9th of July 2015)</li>
-        <li>@benhayak with another 127 bytes (10th of July 2015)</li>
-        <li>@cgvwzq with 127 bytes (10th of July 2015)</li>
-        <li>@iwasakinoriaki with 127 bytes (10th of July 2015)</li>
-        <li>@tyage with competitive 128 bytes (9th of July 2015)</li>
-        <li>@slekies with another 128 bytes (9th of July 2015)</li>
-        <li>@fransrosen with 128 bytes (9th of July 2015)</li>
-        <li>@securitymb with 128 bytes (9th of July 2015)</li>
-        <li>@bmantra and Alenvers with 128 bytes (10th of July 2015)</li>
-        <li>InfernalQuack with elegant 129 bytes (11th of July 2015)</li>
-        <li>@kuza55 with 132 bytes (9th of July 2015)</li>
-        <li>@p_wiaderny with another 132 bytes (11th of July 2015)</li>
-        <li>@tehjh with a very unorthodox approach using 191 bytes (9th of July 2015)</li>
-        <li>@avlidienbrunn with very unconventional, user-interaction-free 217 bytes (9th of July 2015)</li>
      	<li>You?</li>
      </ol>
      <p>
