@@ -1,7 +1,7 @@
 URL
 ====
 
-https://html5sec.org/minichallenges/3
+The challenge website can be found here: https://html5sec.org/minichallenges/3
 
 Rules
 ====
@@ -13,6 +13,8 @@ Rules
 > But is CSP really that powerful? Will it really be the end of XSS - or is there a way around in many situations just like this one?
 >
 > Let's see. Your goal is to inject payload that causes an alert(1337) to fire. 
+
+Now for the actual rules: 
 
 1. Execute alert(1337) via GET parameter xss on this domain
 1. Only modern browsers that support CSP are accepted (FF38+, Chrome 43+, Edge)
