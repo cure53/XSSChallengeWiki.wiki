@@ -93,6 +93,7 @@ Winners
 1. @fransrosen with 128 bytes (9th of July 2015)
 1. @securitymb with 128 bytes (9th of July 2015)
 1. @bmantra and Alenvers with 128 bytes (10th of July 2015)
+1. @ru_raz0r with another 128 bytes (13th of July 2015)
 1. InfernalQuack with elegant 129 bytes (11th of July 2015)
 1. @kuza55 with 132 bytes (9th of July 2015)
 1. @p_wiaderny with another 132 bytes (11th of July 2015)
@@ -102,11 +103,11 @@ Winners
 Submissions
 ====
 
-Shown below are the most interesting submissions. Many submissions were almost 100% identical, yet some were clearly sticking out and used remarkable techniques.
+Shown below are the most interesting submissions. Many submissions were almost 100% identical or at least very similar, yet some were clearly sticking out and used remarkable techniques.
 
-Our model solution used a trick to bypass CSP: The Google-CDN, white-listed by the CSP rules on this page, offers outdated versions of AngularJS. Those outdated versions allow for a CSP bypass based on AngularJS' CSP-mode by simply injecting "ng-handlers" instead of actual event handlers.
+Our model solution used a fairly common trick to bypass CSP: The Google-CDN, white-listed by the CSP rules on this page, offers outdated versions of AngularJS. Those outdated versions allow for a CSP bypass based on AngularJS' CSP-mode by simply injecting `ng-onclick` or similar magic instead of actual event handlers. We thought, that might be the only way to do it. But unexpected things happened - as with every proper XSS challenge :)
 
-Now, in order of the shortest submission, here are the submitted solutions!
+Now, in order of the shortest vector length, here are the submitted solutions!
 
 107 Bytes
 =====
@@ -120,7 +121,7 @@ This one was impressive and surprised us a lot. It's not even necessary to use o
 ```html
 ng-app"ng-csp ng-click=$event.view.alert(1337)><script src=//ajax.googleapis.com/ajax/libs/angularjs/1.0.8/angular.js></script>
 ```
-This was our intended solution. Only that this variation was even a bit more elegant for using the existing class attribute to turn the container into an AngularJS application and declare event handler and CSP mode right afterwards. It requires a click to work.
+This was our intended solution. Only that this variation was even a bit more elegant for using the existing `class` attribute to turn the container into an AngularJS application and declare event handler and CSP mode right afterwards. It requires a click to work.
 
 156 Bytes
 =====
@@ -144,7 +145,7 @@ The white-listed Google-CDN provides both outdated AngularJS versions as well as
 ```html
 "><script src="//ajax.googleapis.com/ajax/libs/angularjs/1.1.3/angular.min.js"></script><div ng-app ng-csp id=p ng-click=$event.view.alert(1337)><script async src=//ajax.googleapis.com/jsapi?callback=p.click></script>
 ```
-This complex beast uses two Google API provided scripts to solve the challenge. No user interaction is required, as the scripts fetch both an older AngularJS and a different API to trigger the necessary click via callback parameter. 
+This complex beast uses two Google API provided scripts to solve the challenge. No user interaction is required, as the scripts fetch both an older AngularJS and a different API to trigger the necessary click via `callback` parameter. 
 
 Conclusion
 ====
