@@ -21,3 +21,4 @@
 ## Other Challenges
 * [S03 XSS Puzzle](https://github.com/cure53/XSSChallengeWiki/wiki/S03-XSS-Puzzle)
 * [JSON Hijacking Mini-Challenge](https://github.com/cure53/XSSChallengeWiki/wiki/JSON-Hijacking-Mini-Challenge)
+* [Sh*t, it's CSP!](https://github.com/cure53/XSSChallengeWiki/wiki/H5SC-Minichallenge-3:-%22Sh*t,-it%27s-CSP!%22)
