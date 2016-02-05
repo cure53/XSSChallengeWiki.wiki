@@ -552,7 +552,7 @@ location='https://xssmas2015.cure53.co.uk/?xss=%27tabindex=0+id=a+onfocu%3Cscrip
 </script>
 ```
 
-Besides the intended solution which requires challengers to go through all the stages, we have created some subtle short-cuts to make the challenge more interesting. 
+Besides the intended solution which requires challengers to go through all the stages, we have created some subtle shortcuts to make the challenge more interesting (aka shortening). In each stage, we compare the token to prevent challengers from directly jumping to the final stage. It is not hard to notice all tokens are reusable, meaning one can use the token from the first stage tot access the final stage. In order to also prevent such trivial bypass, a rough referrer check which looks for the substring ```index2.php``` is employed and of course easy to bypass. All submissions except the first from Masato Kinugawa use the shortcuts.
 
 ## The Submissions
 
