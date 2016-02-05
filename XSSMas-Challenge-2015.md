@@ -296,7 +296,7 @@ angular.module('x', []).controller('y', function($scope) {
   }
 });
 ```
-At this stage a Single Page Application using AngularJS is presented. The title reveals that the inputs are the 26 alphabets. All inputs are sanitized but template injection is possible. Although guarded by sandbox, there are two ways to execute custom codes: use the existing function on scope or a sandbox bypass. Note that each input has a different length restriction, and string concatenation is needed in this case.
+At this stage a Single Page Application using AngularJS is presented. The title reveals that the inputs are the 26 alphabets. All inputs are sanitized but template injection is possible. Although guarded by the expression sandbox, there are two ways to execute custom codes: use the existing function on scope or a sandbox bypass. Note that each input has a different length restriction, and string concatenation is needed in this case.
 
 ### index3.php
 ```php
@@ -530,10 +530,9 @@ if($_GET['token'] === session_id() && strpos($_SERVER['HTTP_REFERER'], '/index2.
 ?>
 
 ```
+At first glance, the final stage looks like the first stage. The only difference is that in here every possible event handler is replaced with ```onend``` (we decided to use this to confuse people to play with the onend event :D). There is also a CSS injection but in modern browsers CSS no longer executes JS. The trick here is that one can notice the event ```onwebkitanimationend``` ends exactly with the string ```onend```, so that you can use something like onwebkitanimationcut to let the filter do the work (this also bypasses XSS Auditor). After that you can use the CSS injection to set up an animation to trigger the event with user interaction.
 
-## Model Solution
-
-What we wanted you to do, is essentially the following:
+To sum up, what we wanted you to do, is essentially the following:
 
  * Find a way to bypass the XSS filters of all browsers by realizing, the string `<script>` is being stripped
  * Find a way to execute the injected script on `index.php` without user interaction
@@ -541,6 +540,8 @@ What we wanted you to do, is essentially the following:
  * There you would have to either bypass the AngularJS sandbox or create a very long submission with the implicit bypass we created for you
  * Or be smart and realize, that you can bypass `index2.php` completely by messing with the referrer
  * Then to enter `index3.php` and create XSS without user interaction again, despite the much harder conditions here
+
+## Model Solution
 
 Shown below is the model solution we used a sanity check and proof-of-concept that the challenge indeed can be solved.
 
@@ -551,7 +552,7 @@ location='https://xssmas2015.cure53.co.uk/?xss=%27tabindex=0+id=a+onfocu%3Cscrip
 </script>
 ```
 
-Besides the intended solution which requires challengers to go through all the stages, we have created some subtle short-cuts to make the challenge more interesting
+Besides the intended solution which requires challengers to go through all the stages, we have created some subtle short-cuts to make the challenge more interesting. 
 
 ## The Submissions
 
