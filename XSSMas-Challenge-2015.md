@@ -184,6 +184,7 @@ else
 }
 ?>
 ```
+```token.php``` is an JSONP API endpoint with suspicious client-side protections to restrict embedded from anything other than localhost. Due to the fact that certain properties of ```document.location``` are immune to changes, one cannot simply override them to bypass it because any modification will trigger navigation. The trick here is to embed the it under the Web Worker context. In Web Worker scope there are not so many predefined host objects (i.e. ```document`` and ```location```), so that one can create their own ```document``` and ```location``` and then use ````importScript``` to bypass the check to get the token.
 
 ### index2.php
 ```php
