@@ -1,9 +1,9 @@
 ## Index
 
-* [#Introduction]
-* [#Model_Solution]
-* [#The-Submissions]
-* [#Closing_Words]
+* [Introduction](#Introduction)
+* [Model Solution](#Model_Solution)
+* [The Submissions](#The_Submissions)
+* [Closing Notes](#Closing_Notes)
 
 ## Introduction
 
