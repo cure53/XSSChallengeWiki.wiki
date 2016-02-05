@@ -184,7 +184,7 @@ else
 }
 ?>
 ```
-```token.php``` is an JSONP API endpoint with suspicious client-side protections to restrict embedded from anything other than localhost. Due to the fact that certain properties of ```document.location``` are immune to changes, one cannot simply override them to bypass it because any modification will trigger navigation. The trick here is to embed the it under the Web Worker context. In Web Worker scope there are not so many predefined host objects (i.e. ```document`` and ```location```), so that one can create their own ```document``` and ```location``` and then use ````importScript``` to bypass the check to get the token.
+```token.php``` is an JSONP API endpoint with suspicious client-side protections to restrict embedded from anything other than localhost. Due to the fact that certain properties of ```document.location``` are immune to changes, one cannot simply override them to bypass it because any modification will trigger navigation. The trick here is to embed the it under the Web Worker context. In Web Worker scope there are not so many predefined host objects (i.e. ```document``` and ```location```), so that one can create them and embed it using Web Worker to bypass the check to get the token.
 
 ### index2.php
 ```php
@@ -296,7 +296,7 @@ angular.module('x', []).controller('y', function($scope) {
   }
 });
 ```
-
+At this stage a Single Page Application using AngularJS is presented. The title reveals that the inputs are the 26 alphabets. All inputs are sanitized but template injection is possible. Although guarded by sandbox, there are two ways to execute custom codes: use the existing function on scope or a sandbox bypass. Note that each input has a different length restriction, and string concatenation is needed in this case.
 
 ### index3.php
 ```php
