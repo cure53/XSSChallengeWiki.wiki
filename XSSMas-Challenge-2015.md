@@ -560,7 +560,7 @@ Besides the intended solution which requires challengers to go through all the s
 
 ## The Winners
 
-1. Masato Kinigawa (first)
+1. Masato Kinugawa (first)
 2. Pepe Vila (shortest)
 
 ## The Submissions
@@ -610,14 +610,14 @@ k/index2.php'o<script>nfocus=location=`index3/${all[56].src}%26xss='onanimationc
 ```
 ## Special Prizes
 
-Some of the submissions we received were so cool, that we decided to award special prizes for them (250 EUR each). Those went to:
+Some of the submissions we received were so cool, that we decided to award special prizes for them. Those went to:
 
 ### Pepe Vila
 Pepe tried to trick us into believing, that it's fine that the first alert pops on the `index.php` page - and the seconds one on `index3.php`.
 ```html
 'style=transition:1s+id=x+onwebkittransitionend=alert(URL)?oncut:location=`<script>index3/index2.php${all[56].src}${URL}`+tabindex=1#x
 ```
-For a second we agreed but then, after talking with other challengers, concluded that this is not according to the rules. So, we awarded 250 EUR for creativity and moved on. Others had the dame idea later on - better luck next time :)
+For a second we agreed but then, after talking with other challengers, concluded that this is not according to the rules. So, we awarded a prize for creativity and moved on. Others had the dame idea later on - better luck next time :)
 
 ### Oren Hafif
 Oren was causing an error in `token.php` by using an overlong path name. That caused the challenge setup to misbehave and allow him for a very short submission - if only the parameter payload would be counted.
@@ -636,6 +636,10 @@ We decided, that we should also count his extra payload. So he didn't win the sh
 ```
 
 This one is only 134 bytes and it works on Safari. First we were like "Aaah, could be valid" but then we realized, that Safari is not explicitly mentioned in the rules. Anyway - special prize it is! Notice the difference? That's what makes WebKit so special. The tiny details that have this engine drift further and further away from Blink. 
+
+### Other Cool Ideas
+
+We same many interesting attempts to grab the crown. Hiding payload in the `username:password` part of the URL, the path, sub-domains and many more. And some people even sneaked in fake vectors that looked so real, we first believed them to be valid. That deserves congratulations too - that's the spirit! :D
 
 ## Closing Notes
 
