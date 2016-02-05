@@ -1,9 +1,11 @@
 ## Index
 
-* [Introduction](#Introduction)
-* [Model Solution](#Model_Solution)
-* [The Submissions](#The_Submissions)
-* [Closing Notes](#Closing_Notes)
+* [Introduction](#introduction)
+* [Challenge Source Code & Explanations](#challenge-source-code--explanations)
+* [Model Solution](#model-solution)
+* [The Winners](#the-winners)
+* [The Submissions](#the-submissions)
+* [Closing Notes](#closing-notes)
 
 ## Introduction
 
