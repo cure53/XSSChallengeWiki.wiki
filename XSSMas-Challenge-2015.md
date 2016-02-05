@@ -1,3 +1,10 @@
+## Index
+
+* [#Introduction]
+* [#Model_Solution]
+* [#The-Submissions]
+* [#Closing_Words]
+
 ## Introduction
 
 This is the writeup of the Cure53 XSSMas Challenge '15. Shown below is the source code of the challenge arena, a high-level explanation of what steps were necessary to solve it and a list of evil bits we implemented to make the contestants lives a bit harder. 
