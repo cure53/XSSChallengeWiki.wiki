@@ -8,7 +8,7 @@ The challenge was curated by [@0x6D6172696F](https://twitter.com/0x6D6172696F), 
 
 Over the course of the challenge, an overall of 1.882 messages was exchanged between the curators. Several hundred mails, DMs and chat messages were exchanged between curators and contestants. The planning and implementation of the challenge started on December 11th, 2015. 
 
-## Challenge Source Code
+## Challenge Source Code & Explanations
 
 The challenge bed was written in PHP and consisted of four separate (relevant) pages:
 
@@ -144,6 +144,8 @@ This is Santa's Mailbox. It really is! You can place a letter to Santa by using 
 </ol>
 <script src="token.php?token=<?php echo session_id();?>&callback=document.write"></script>
 ```
+
+This is a warm-up stage to test your knowledge of user interaction free vectors, and requires you to do a little bit fuzzing. The trick is that for most of the visible elements, using either ```contenteditable``` or ```tabindex``` makes them focusable. After that you can assign an ```id``` to such element and reference it using URL fragment (In Chrome and Edge the referenced element will be focused once the page is loaded) with ```onfocus```. Since XSS Auditor is enabled, you will also have to figure out the string ```<script>``` is being stripped and can be abused to trick the auditor.
 
 ### token.php
 ```php
@@ -530,6 +532,15 @@ if($_GET['token'] === session_id() && strpos($_SERVER['HTTP_REFERER'], '/index2.
 
 ## Model Solution
 
+What we wanted you to do, is essentially the following:
+
+ * Find a way to bypass the XSS filters of all browsers by realizing, the string `<script>` is being stripped
+ * Find a way to execute the injected script on `index.php` without user interaction
+ * Then steal the token from `token.php` to get to `index2.php`
+ * There you would have to either bypass the AngularJS sandbox or create a very long submission with the implicit bypass we created for you
+ * Or be smart and realize, that you can bypass `index2.php` completely by messing with the referrer
+ * Then to enter `index3.php` and create XSS without user interaction again, despite the much harder conditions here
+
 Shown below is the model solution we used a sanity check and proof-of-concept that the challenge indeed can be solved.
 
 ```html
@@ -539,14 +550,7 @@ location='https://xssmas2015.cure53.co.uk/?xss=%27tabindex=0+id=a+onfocu%3Cscrip
 </script>
 ```
 
-What we wanted you to do, is essentially the following:
-
- * Find a way to bypass the XSS filters of all browsers by realizing, the string `<script>` is being stripped
- * Find a way to execute the injected script on `index.php` without user interaction
- * Then steal the token to get to `index2.php`
- * There you would have to either bypass the AngularJS sandbox or create a very long submission with the implicit bypass we created for you
- * Or be smart and realize, that you can bypass `index2.php` completely by messing with the referrer
- * Then to enter `index3.php` and create XSS without user interaction again, despite the much harder conditions here
+Besides the intended solution which requires challengers to go through all the stages, we have created some subtle short-cuts to make the challenge more interesting
 
 ## The Submissions
 
