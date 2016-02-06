@@ -17,6 +17,7 @@
 * [Easter Challenge '13](https://github.com/cure53/xss-challenge-wiki/wiki/Cure53-Easter-Challenge-%2713)
 * [XSSMas Challenge '13](https://github.com/cure53/xss-challenge-wiki/wiki/Cure53-X-Mas-Challenge-'13)
 * [XSSMas Challenge '14](https://github.com/cure53/xss-challenge-wiki/wiki/XSSMas-Challenge-2014)
+* [XSSMas Challenge '15](https://github.com/cure53/XSSChallengeWiki/wiki/XSSMas-Challenge-2015)
 
 ## Other Challenges
 * [S03 XSS Puzzle](https://github.com/cure53/XSSChallengeWiki/wiki/S03-XSS-Puzzle)
