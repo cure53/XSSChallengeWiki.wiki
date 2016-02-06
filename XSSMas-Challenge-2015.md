@@ -583,7 +583,7 @@ Some of the vectors, especially the ones submitted early, we decided not to show
 
 Note, that there was two general approaches to go for. Animations and transitions. We didn't know which one would be better, see for yourself which one did it in the end :) Also not how everybody smoothly gets around the referrer check we implemented in `index3.php`. 
 
-### J_ontransition_ Muller (very indicative name btw.), 199 bytes Chrome, no user interaction
+### Jontransition Muller (very indicative name btw.), 199 bytes Chrome, no user interaction
 
 First, the old `onfocus` trick is being used to execute JavaScript on the `index.php` page. The token is then grabbed and sent to a short URL, which redirects to a page that attacks `index3.php`.
 
