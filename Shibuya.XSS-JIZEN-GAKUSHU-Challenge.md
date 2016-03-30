@@ -1,6 +1,6 @@
 # Shibuya.XSS JIZEN-GAKUSHU Challenge
 
-This challenges was posted by Masato Kinugawa in March 2016, accompanying the Shibuya.XSS event in Tokyo.
+This challenge was posted by Masato Kinugawa in March 2016, accompanying the Shibuya.XSS event in Tokyo.
 
 ## URLs
 
