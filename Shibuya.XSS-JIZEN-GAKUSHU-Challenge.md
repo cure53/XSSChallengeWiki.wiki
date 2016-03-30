@@ -12,7 +12,7 @@ This challenge was posted by Masato Kinugawa in March 2016, accompanying the Shi
 
 The model solution created by Masato Kinugawa:
 
-http://shibuya.vulnerabledoma.in/jizen#mhtml:http://shibuya.vulnerabledoma.in/jizen/"><svg onload=alert(1)>
+http://shibuya.vulnerabledoma.in/jizen#mhtml:http://shibuya.vulnerabledoma.in/jizen/">%3Csvg%20onload=alert(1)%3E
 
 Tested and confirmed on MSIE11 and Edge (!).
 
