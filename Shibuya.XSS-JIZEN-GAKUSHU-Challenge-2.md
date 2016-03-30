@@ -1,6 +1,6 @@
 # Shibuya.XSS JIZEN-GAKUSHU Challenge 2
 
-This challenges was posted by Masato Kinugawa in March 2016, accompanying the Shibuya.XSS event in Tokyo.
+This challenge was posted by Masato Kinugawa in March 2016, accompanying the Shibuya.XSS event in Tokyo.
 
 ## URLs
 
@@ -38,6 +38,6 @@ There is several reasons why this works, and several tricks being used to attack
 * Now, in addition to that, the server configuration of the challenge page allows to use encoded slashes, see the Apache docs about the setting called `AllowEncodedSlashes`: https://httpd.apache.org/docs/2.4/mod/core.html#AllowEncodedSlashes
  * This allows the attacker to infect the path with a hidden JavaScript URI
 
-Combining those tricks, MSIE9 document mode 9, embedding the challenge page to get a `location.pathname` without slash and in addition the abuse or Apache's `AllowEncodedSlahses?? sets all conditions necessary for the alert to pop. 
+Combining those tricks, MSIE9 document mode 9, embedding the challenge page to get a `location.pathname` without slash and in addition the abuse or Apache's `AllowEncodedSlahses` sets all conditions necessary for the alert to pop. 
 
 Challenge solved :)
