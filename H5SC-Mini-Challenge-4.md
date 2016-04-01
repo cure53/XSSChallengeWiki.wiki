@@ -57,7 +57,13 @@ ExternalInterface.call('console.log', loaderInfo.parameters);
                                       ^-- could be any object where we can control a *label*
 ```
 
-This code basically takes an object as the second argument for `ExternalInterface.call`, meaning, the first argument for the function that Flash attempts to invoke in the surrounding DOM. 
+This code basically takes an object as the second argument for `ExternalInterface.call`, meaning, the first argument for the function that Flash attempts to invoke in the surrounding DOM. This is how it looks, without any attack in place - but just a simple string:
+
+```javascript
+try { __flash__toXML(console.log(("all fine here"))) ; } catch (e) { "<undefined/>"; }`
+                                  ^-- nothing is broken
+
+```
 
 The solutions seen above would have worked independently of the _name_ of the Flash variable, just throwing it into the `ExternalInterface.call` method would have done the job. It's all the _value_, the name / label doesn't matter here. The attack breaks the string - new JavaScript code gets injected and done.
 
