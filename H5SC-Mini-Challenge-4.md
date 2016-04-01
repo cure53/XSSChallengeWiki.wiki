@@ -44,7 +44,7 @@ https://html5sec.org/minichallenges/4?x=\%22})));alert(1)}catch(e){}//
 
 We don't need to use the "existing" `flashVar`, we can use whatever we variable name want. Strange? Can we go even further? 
 
-What if the SWF file we attack now starts to escape properly on its own? By replacing `\` with `\\` for example, as often seen in the wild?
+What if the SWF file we attack now starts to escape properly on its own? Maybe someone fixes the XSS for good - by replacing `\` with `\\` for example, as often seen in the wild?
 
 And how can it be possible to score a valid solution with only ten characters? And not more than thirty as seen above?
 
