@@ -1,6 +1,6 @@
 # H5SC Mini-Challenge 4
 
-This challenge was public for a few hours on 1st of April 2016. It involved Flash, `ExternalInterface`, one obvious - and another less obvious solution.
+This challenge was public for a few hours on 1st of April 2016. It involved Flash, `ExternalInterface`, one obvious - and another less obvious solution. So, keep reading - it might not be that boring in the end.
 
 ## Source Code
 
@@ -28,7 +28,7 @@ This challenge was public for a few hours on 1st of April 2016. It involved Flas
 
 ## The obvious solution
 
-There is one solution, that is obvious - and it involves breaking the string that contains the value of one of the flash-vars - for example, `text`. You can simply do this:
+There is one solution, that is obvious - and it involves breaking the string that contains the value of one of the Flash variables. You can simply do this to trigger the alert:
 
 https://html5sec.org/minichallenges/4?text=\%22})));alert(1)}catch(e){}//
 
