@@ -80,14 +80,21 @@ loaderInfo
   > [alert`1`]
     > undefined
 ```
-
+Or this, to be more clear:
+```javascript
+loaderInfo = {parameters: {[alert`1`]: undefined}}
+```
 That means, in the resulting string that `ExternalInterface.call` generates, the following object is being used:
 
 ```
 try { __flash__toXML(console.log(({[alert`1`]:undefined))}catch(e){}//:""}))) ; } catch (e) { "<undefined/>"; }
                                    ^------ no string breakage
 ```
-This means, if we can inject into a property name or label, we don't have to break any strings. Nor do we have to use any parenthesis. We make dual use of ES6 (or ES2015 fwiw) and utilize "Computed Properties" and "Template Strings". Depending on how the stars are aligned, this might save an XSS that would otherwise be unexploitable.
+This means, if we can inject into a property name or label, we don't have to break any strings. Nor do we have to use any parenthesis. 
+
+We make dual use of ES6 (or ES2015 _fwiw_) and utilize "Computed Properties" and "Template Strings" and the quirky behavior of ActionScript and `ExternalInterface`, where labels aren't necessarily strings so no breakage is needed. 
+
+Depending on how the stars are aligned, this might score you an XSS bug that would otherwise be unexploitable :)
 
 ## Solvers
 
