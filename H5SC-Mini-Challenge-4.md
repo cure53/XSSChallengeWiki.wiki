@@ -38,13 +38,48 @@ But we can also do this:
 
 https://html5sec.org/minichallenges/4?x=\%22})));alert(1)}catch(e){}//
 
-We don't need to use the existing `flashVar`, we can use whatever we variable name want. Can we go even further? What if the SWF file we attack now starts to escape properly on its own? By replacing `\` with `\\` for example, as often seen in the wild?
+We don't need to use the existing `flashVar`, we can use whatever we variable name want. Strange? Can we go even further? What if the SWF file we attack now starts to escape properly on its own? By replacing `\` with `\\` for example, as often seen in the wild?
 
 And how can it be possible to score a valid solution with only ten characters? And not more than thirty as seen above?
 
 ## The not so obvious solution
 
-TBD soon.
+The bad code in place has obviously nothing to do with misuse of the `flashVar` called text, but with this snippet: 
+
+```actionscript
+ExternalInterface.call('console.dir', loaderInfo.parameters);
+```
+This code basically takes an object as the second argument for `ExternalInterface.call`, meaning, the first argument for the function, that Flash attempts to invoke in the surrounding DOM. The solutions seen above would have worked independently of the name of the Flash variable, just throwing it into the `ExternalInterface.call` method does the job. The attack breaks the string - new JavaScript code gets injected and done.
+
+```javascript
+try { __flash__toXML(console.log(({text:"\\"})));alert(1)}catch(e){}//"}))}catch(e){}//:""}))) ; } catch (e) { "<undefined/>"; }
+                                          ^---- Flash escapes the quote, but not the backslash.
+```
+
+But we don't really need a property-value-pair to get the job done. This is the shortest solution we received:
+
+https://html5sec.org/minichallenges/4?[alert(1)]
+
+Or even...
+
+https://html5sec.org/minichallenges/4?[alert`1`]
+
+This URL creates an object `loaderInfo.parameters` that looks like this:
+
+```
+loaderInfo
+ > parameters
+  > [alert`1`]
+    > undefined
+```
+
+That means, in the resulting string that `ExternalInterface.call` generates, the following object is being used:
+
+```
+try { __flash__toXML(console.log(({[alert`1`]:undefined))}catch(e){}//:""}))) ; } catch (e) { "<undefined/>"; }
+                                   ^------ no string breakage
+```
+This means, if we can inject into a property name or label, we don't have to break any strings. Nor do we have to use any parenthesis. We make dual use of ES6 (or ES2015 fwiw) and utilize computed properties and template strings. Depending on how the stars are aligned, this might save an XSS that would otherwise be unexploitable.
 
 ## Solvers
 
