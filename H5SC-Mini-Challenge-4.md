@@ -28,7 +28,17 @@ This challenge was public for a few hours on 1st of April 2016. It involved Flas
 
 ## The obvious solution
 
-TBD
+There is one solution, that is obvious - and it involves breaking the string that contains the value of one of the flash-vars - for example, `text`. You can simply do this:
+
+https://html5sec.org/minichallenges/4?text=\%22})));alert(1)}catch(e){}//
+
+As many people found out via Flash de-compilation (JPEXS is a great tool for that), there is a Flash variable (`flashVar`) in use and its name is `text`. So why not go with that. Flash forgets to escape the escaper, we break the string, payload arrives in the try-catch block `ExternalInterface` generates and boom. The classic way.
+
+But we can also do this:
+
+https://html5sec.org/minichallenges/4?x=\%22})));alert(1)}catch(e){}//
+
+We don't need to use the existing `flashVar`, we can use whatever we variable name want. Can we go even further? What if the SWF file we attack now starts to escape properly on its own? By replaing `\` with `\\` for example, as often seen in the wild?
 
 ## The not so obvious solution
 
