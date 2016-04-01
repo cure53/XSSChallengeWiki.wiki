@@ -33,3 +33,20 @@ TBD
 ## The not so obvious solution
 
 TBD
+
+## Solvers
+
+1. @xrekkusu 10 chars 
+1. @tunnelshade_ 10 chars
+1. @petecorey 10 chars
+1. Y. Q. Yang 12 chars
+1. @smiegles 13 chars
+1. @pouyadarabi 13 chars
+1. @avlidienbrunn 14 chars
+1. @fransrosen 27 chars 
+1. @_mriccia_ 27 chars 
+1. @hykatza 26 chars
+1. @llamakko_cafe 26 chars
+1. @fab_tc 31 chars
+1. @en4rab 32 chars
+1. @simps0n 34 chars
