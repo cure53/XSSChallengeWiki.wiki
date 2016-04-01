@@ -18,7 +18,7 @@ This is the source code of the challenge SWF:
     {
         public function Main() 
         {
-            ExternalInterface.call('console.dir', loaderInfo.parameters);
+            ExternalInterface.call('console.log', loaderInfo.parameters);
             var text:TextField = new TextField();
             text.height = 200;
             text.width = 600;
@@ -53,7 +53,7 @@ And how can it be possible to score a valid solution with only ten characters? A
 The bad code in place has obviously nothing to do with any misuse of the `flashVar` called `text`, but with this snippet: 
 
 ```actionscript
-ExternalInterface.call('console.dir', loaderInfo.parameters);
+ExternalInterface.call('console.log', loaderInfo.parameters);
                                       ^-- could be any object where we can control a label
 ```
 
@@ -87,7 +87,7 @@ That means, in the resulting string that `ExternalInterface.call` generates, the
 try { __flash__toXML(console.log(({[alert`1`]:undefined))}catch(e){}//:""}))) ; } catch (e) { "<undefined/>"; }
                                    ^------ no string breakage
 ```
-This means, if we can inject into a property name or label, we don't have to break any strings. Nor do we have to use any parenthesis. We make dual use of ES6 (or ES2015 fwiw) and utilize computed properties and template strings. Depending on how the stars are aligned, this might save an XSS that would otherwise be unexploitable.
+This means, if we can inject into a property name or label, we don't have to break any strings. Nor do we have to use any parenthesis. We make dual use of ES6 (or ES2015 fwiw) and utilize "Computed Properties" and "Template Strings". Depending on how the stars are aligned, this might save an XSS that would otherwise be unexploitable.
 
 ## Solvers
 
