@@ -2,7 +2,7 @@
 
 This challenge was public only for a few hours on 1st of April 2016. It involved Flash (because why not), `ExternalInterface`, one obvious - and another less obvious solution. 
 
-So, keep reading - it might not be that boring in the end.
+So, keep reading - it might be not that boring in the end.
 
 ## Source Code
 
