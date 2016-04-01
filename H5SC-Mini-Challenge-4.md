@@ -42,7 +42,7 @@ But we can also do this:
 
 https://html5sec.org/minichallenges/4?x=\%22})));alert(1)}catch(e){}//
 
-Huh? We don't need to use the "existing" `flashVar`, we can use whatever we variable name want. Strange? Can we go even further? 
+Huh? We don't need to use the "existing" `flashVar`, we can use whatever variable name we want. Strange? Can we go even further? 
 
 What if the SWF file we attack now starts to escape properly on its own? Maybe someone fixes the XSS for good - by replacing `\` with `\\` for example, as often seen in the wild?
 
