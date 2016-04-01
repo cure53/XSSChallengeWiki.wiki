@@ -19,6 +19,9 @@
 * [XSSMas Challenge '14](https://github.com/cure53/xss-challenge-wiki/wiki/XSSMas-Challenge-2014)
 * [XSSMas Challenge '15](https://github.com/cure53/XSSChallengeWiki/wiki/XSSMas-Challenge-2015)
 
+## H5SC Mini-Challenges
+* [H5SC Mini-Challenge 4](https://github.com/cure53/xss-challenge-wiki/wiki/H5SC-Mini-Challenge-4)
+
 ## Other Challenges
 * [Shibuya.XSS JIZEN-GAKUSHU Challenge](https://github.com/cure53/XSSChallengeWiki/wiki/Shibuya.XSS-JIZEN-GAKUSHU-Challenge)
 * [Shibuya.XSS JIZEN-GAKUSHU Challenge 2](https://github.com/cure53/XSSChallengeWiki/wiki/Shibuya.XSS-JIZEN-GAKUSHU-Challenge-2)
