@@ -88,7 +88,7 @@ This URL creates an object `loaderInfo.parameters` that looks like this:
 loaderInfo
  > parameters
   > [alert`1`]
-    > undefined
+   > undefined
 ```
 Or this, to be more clear:
 ```javascript
