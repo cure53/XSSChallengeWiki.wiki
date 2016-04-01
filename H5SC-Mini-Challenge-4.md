@@ -32,7 +32,7 @@ This is the source code of the challenge SWF:
 
 ## The obvious solution
 
-There is one solution, that is obvious and known - and it involves breaking the string that contains the value of one of the Flash variables. You can simply do this to trigger the alert:
+There is one solution, that is obvious and known - and it involves breaking the string that contains the value of one of the Flash variables. You can simply do the following to trigger the alert:
 
 https://html5sec.org/minichallenges/4?text=\%22})));alert(1)}catch(e){}//
 
@@ -42,11 +42,11 @@ But we can also do this:
 
 https://html5sec.org/minichallenges/4?x=\%22})));alert(1)}catch(e){}//
 
-We don't need to use the "existing" `flashVar`, we can use whatever we variable name want. Strange? Can we go even further? 
+Huh? We don't need to use the "existing" `flashVar`, we can use whatever we variable name want. Strange? Can we go even further? 
 
 What if the SWF file we attack now starts to escape properly on its own? Maybe someone fixes the XSS for good - by replacing `\` with `\\` for example, as often seen in the wild?
 
-And how can it be possible to score a valid solution with only ten characters? And not more than thirty as seen above?
+And how can it be possible to score a valid solution with only ten characters? And not with like more than thirty as seen above?
 
 ## The not so obvious solution
 
@@ -54,17 +54,21 @@ The bad code in place has obviously nothing to do with any misuse of the `flashV
 
 ```actionscript
 ExternalInterface.call('console.log', loaderInfo.parameters);
-                                      ^-- could be any object where we can control a label
+                                      ^-- could be any object where we can control a *label*
 ```
 
-This code basically takes an object as the second argument for `ExternalInterface.call`, meaning, the first argument for the function that Flash attempts to invoke in the surrounding DOM. The solutions seen above would have worked independently of the name of the Flash variable, just throwing it into the `ExternalInterface.call` method does the job. The attack breaks the string - new JavaScript code gets injected and done.
+This code basically takes an object as the second argument for `ExternalInterface.call`, meaning, the first argument for the function that Flash attempts to invoke in the surrounding DOM. 
+
+The solutions seen above would have worked independently of the _name_ of the Flash variable, just throwing it into the `ExternalInterface.call` method would have done the job. It's all the _value_, the name / label doesn't matter here. The attack breaks the string - new JavaScript code gets injected and done.
 
 ```javascript
 try { __flash__toXML(console.log(({text:"\\"})));alert(1)}catch(e){}//"}))}catch(e){}//:""}))) ; } catch (e) { "<undefined/>"; }
                                           ^---- Flash escapes the quote, but not the backslash.
 ```
 
-But we don't really need a property-value-pair to get the job done. This is the shortest solution we received:
+Now let's think about escaping again. What if we cannot break any strings? 
+
+Well, we don't really need a property-value-pair to get the job done! This is the shortest solution we received:
 
 https://html5sec.org/minichallenges/4?[alert(1)]
 
@@ -90,7 +94,7 @@ That means, in the resulting string that `ExternalInterface.call` generates, the
 try { __flash__toXML(console.log(({[alert`1`]:undefined))}catch(e){}//:""}))) ; } catch (e) { "<undefined/>"; }
                                    ^------ no string breakage
 ```
-This means, if we can inject into a property name or label, we don't have to break any strings. Nor do we have to use any parenthesis. 
+This then means, if we can inject into a property _name_ or _label_, we don't have to break any strings. Nor do we have to use any parenthesis. 
 
 We make dual use of ES6 (or ES2015 _fwiw_) and utilize "Computed Properties" and "Template Strings" and the quirky behavior of ActionScript and `ExternalInterface`, where labels aren't necessarily strings so no breakage is needed. 
 
