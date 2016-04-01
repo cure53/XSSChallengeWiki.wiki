@@ -96,7 +96,7 @@ loaderInfo = {parameters: {[alert`1`]: undefined}}
 ```
 That means, in the resulting string that `ExternalInterface.call` generates, the following object is being used:
 
-```
+```javascript
 try { __flash__toXML(console.log(({[alert`1`]:undefined))}catch(e){}//:""}))) ; } catch (e) { "<undefined/>"; }
                                    ^------ no string breakage
 ```
