@@ -1,8 +1,12 @@
 # H5SC Mini-Challenge 4
 
-This challenge was public for a few hours on 1st of April 2016. It involved Flash, `ExternalInterface`, one obvious - and another less obvious solution. So, keep reading - it might not be that boring in the end.
+This challenge was public only for a few hours on 1st of April 2016. It involved Flash (because why not), `ExternalInterface`, one obvious - and another less obvious solution. 
+
+So, keep reading - it might not be that boring in the end.
 
 ## Source Code
+
+This is the source code of the challenge SWF:
 
 ```actionscript
 {
@@ -28,28 +32,32 @@ This challenge was public for a few hours on 1st of April 2016. It involved Flas
 
 ## The obvious solution
 
-There is one solution, that is obvious - and it involves breaking the string that contains the value of one of the Flash variables. You can simply do this to trigger the alert:
+There is one solution, that is obvious and known - and it involves breaking the string that contains the value of one of the Flash variables. You can simply do this to trigger the alert:
 
 https://html5sec.org/minichallenges/4?text=\%22})));alert(1)}catch(e){}//
 
-As many people found out via Flash de-compilation (JPEXS is a great tool for that), there is a Flash variable (`flashVar`) in use and its name is `text`. So why not go with that. Flash forgets to escape the escaper, we break the string, payload arrives in the try-catch block `ExternalInterface` generates and boom. The classic way.
+As many people found out via Flash de-compilation (JPEXS is a great tool for that), there is a Flash variable (`flashVar`) in use and its name is `text`. So why not go with that. Flash, as we know, forgets to escape the escaper, we break the string, payload arrives in the `try-catch` block that `ExternalInterface` generates and boom. The classic way.
 
 But we can also do this:
 
 https://html5sec.org/minichallenges/4?x=\%22})));alert(1)}catch(e){}//
 
-We don't need to use the existing `flashVar`, we can use whatever we variable name want. Strange? Can we go even further? What if the SWF file we attack now starts to escape properly on its own? By replacing `\` with `\\` for example, as often seen in the wild?
+We don't need to use the "existing" `flashVar`, we can use whatever we variable name want. Strange? Can we go even further? 
+
+What if the SWF file we attack now starts to escape properly on its own? By replacing `\` with `\\` for example, as often seen in the wild?
 
 And how can it be possible to score a valid solution with only ten characters? And not more than thirty as seen above?
 
 ## The not so obvious solution
 
-The bad code in place has obviously nothing to do with misuse of the `flashVar` called text, but with this snippet: 
+The bad code in place has obviously nothing to do with any misuse of the `flashVar` called `text`, but with this snippet: 
 
 ```actionscript
 ExternalInterface.call('console.dir', loaderInfo.parameters);
+                                      ^-- could be any object where we can control a label
 ```
-This code basically takes an object as the second argument for `ExternalInterface.call`, meaning, the first argument for the function, that Flash attempts to invoke in the surrounding DOM. The solutions seen above would have worked independently of the name of the Flash variable, just throwing it into the `ExternalInterface.call` method does the job. The attack breaks the string - new JavaScript code gets injected and done.
+
+This code basically takes an object as the second argument for `ExternalInterface.call`, meaning, the first argument for the function that Flash attempts to invoke in the surrounding DOM. The solutions seen above would have worked independently of the name of the Flash variable, just throwing it into the `ExternalInterface.call` method does the job. The attack breaks the string - new JavaScript code gets injected and done.
 
 ```javascript
 try { __flash__toXML(console.log(({text:"\\"})));alert(1)}catch(e){}//"}))}catch(e){}//:""}))) ; } catch (e) { "<undefined/>"; }
