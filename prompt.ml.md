@@ -20,10 +20,10 @@ A complex 16-Level XSS Challenge, held in summer 2014 (+1 Hidden Level)
 * [Level 13](#level-13)
 * [Level 14](#level-14)
 * [Level 15](#level-15)
-* [Hidden Level -1](#hidden-level-1)
-* [Hidden Level -2](#hidden-level-2)
-* [Hidden Level -3](#hidden-level-3)
-* [Hidden Level -4](#hidden-level-4)
+* [Hidden Level -1](#hidden-level--1)
+* [Hidden Level -2](#hidden-level--2)
+* [Hidden Level -3](#hidden-level--3)
+* [Hidden Level -4](#hidden-level--4)
 
 ## Rules
 * Call `prompt(1)` to win!
