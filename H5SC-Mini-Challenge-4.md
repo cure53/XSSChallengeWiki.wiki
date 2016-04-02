@@ -111,7 +111,7 @@ Depending on how the stars are aligned, this might score you an XSS bug that wou
 1. @xrekkusu 10 chars 
 1. @tunnelshade_ 10 chars
 1. @petecorey 10 chars
-1. Y. Q. Yang 12 chars
+1. @quanyang 12 chars
 1. @smiegles 13 chars
 1. @pouyadarabi 13 chars
 1. @avlidienbrunn 14 chars
