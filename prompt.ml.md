@@ -955,9 +955,22 @@ http://statichtml.com/2011/spidermonkey-function-hoisting.html.
 » [Top](#index)
 
 ## [Hidden Level -2]
+Oh, no - another code-puzzle, where we have to wiggle our payload around an existing structure and use comments and other things to get the alert to pop. Or is it? Whatever you might try here - it never really seems to fit! The few characters the script grants us here don't really allow for an attack. It just doesn't fit. 
 
 ### Code
 ```javascript
+function escape(input) {
+    // Christmas special edition!
+    // Ho ho ho these characters are in Santa's naughty list
+    input = input.replace(/[!*`]/g, '');
+    // pass in your wishes like pets#toys#half-life3...
+    var segments = input.split('#');
+
+    return segments.map(function(title, index) {
+        // Don't be greedy! Each present can only contain 20 characters
+        return '<p class="present" title="' + title.slice(0, 20) + '"></p>';
+    }).join('\n');
+}    
 ```
 
 ### Solution
@@ -965,6 +978,18 @@ http://statichtml.com/2011/spidermonkey-function-hoisting.html.
 "><script>@if(0)#@end;prompt(1)@if(0)#@end</script>
 ```
 ### Background Info
+What the... what is this? 
+
+Well - if you have spent some time studying MSIE and its quirks and peculiarities, you might have stumbled around a feature called "Conditional Compilation" or `@cc_on`. With this feature, you can tell MSIE (at least when loading the page in an older document mode), that there might be certain types of code blocks, that invoke an entirely different parser inside a JavaScript block.
+
+This parser follows its own rules and allows, to wrap around completely invalid code blocks without throwing any syntax errors. There is few to no other features in the JavaScript works that allow to do the same. And guess what, this feature is needed here to make this challenge pop.  
+
+Have a look at the following links to get started on conditional compilation:
+
+* https://msdn.microsoft.com/en-us/library/8ka90k2e%28v=vs.94%29.aspx
+* https://msdn.microsoft.com/en-us/library/58dz2w55%28v=vs.94%29.aspx
+
+The second link will even tell you, why we don't have to use `@cc_on` here but jump on board with simple and plain `@if`. MSIE, we will miss you!
 
 » [Top](#index)
 
@@ -992,7 +1017,7 @@ function escape(input) {
 ### Background Info
 In this challenge, the successful attack made use of a "misunderstanding" between the filtering script and the actual API. The script tried to oppress usage of characters allowing for a break-out or a change in API parameters. But we could bypass that by using `;` instead of `&`. Then, we simply inject a click-handler that would listen and wait for the API to actually fire the event - and hence execute the desired `prompt`.
 
-Note, that the API changed recently so the PoC doesn't work any much longer. Still, bugs like that are not as uncommon as it seems! 
+Note, that the API changed recently so the PoC doesn't work any much longer. Still, bugs like that are not as uncommon as it seems! You might want to read up on an attack called SOME (or, as some call it, Reverse Clickjacking).
 
 » [Top](#index)
 
