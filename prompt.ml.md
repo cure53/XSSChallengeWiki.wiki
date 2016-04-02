@@ -975,8 +975,17 @@ function escape(input) {
 ```
 
 ### Background Info
+The solution seems nonsensical and appears to be broken JavaScript. If we take the solution and combine it with the existing challenge code, it doesn't get better. Let's have a look:
 
-TBD
+```javascript
+return '<body onload="think.out.of.the.box()},{0:prompt(1)">'; 
+```
+
+That shouldn't work, right? And correct, it shouldn't and doesn't. But it did! In the past, browsers often exposed strange and quirky behaviours when parsing the content of event attributes and putting them into an actual execution context. Chrome for example parsed the content of the attribute and concatenated it into a string of JavaScript, executed several layers "below the DOM", in the browser core.
+
+What the solution does is simply making use of that fact. It considers the code in the browser core and wraps itself around the internal calls in just the way, that the result is valid code after all, that gets executed. The implementation changed several times, so the solution might work for some older versions of Chrome, while for others, a different vector would be needed. 
+
+After some time, the Chromium team fixed the problem - and nowadays, those kinds of injections are believed to be dead.
 
 [Level 0]: http://prompt.ml/0
 [Level 1]: http://prompt.ml/1
