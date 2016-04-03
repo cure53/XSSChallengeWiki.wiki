@@ -1,6 +1,6 @@
 # prompt.ml
 
-A complex 16-Level XSS Challenge, held in summer 2014 (+4 Hidden Level)
+A complex 16-Level XSS Challenge, held in summer 2014 (+4 Hidden Levels)
 
 ## Index 
 
