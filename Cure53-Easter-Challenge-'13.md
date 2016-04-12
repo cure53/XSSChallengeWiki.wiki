@@ -44,7 +44,7 @@ Let's have a look at an example; this is what you got without any parameters:
 ```
 
 This is how the winning solution looks in source-view:
-http://cure53.de/easter?a=<x&d='onload=~&e=;alert(~1e25)<!--
+http://cure53.de/easter?a=%3cx&d=%27onload=~&e=;alert%28~1e25%29%3c!--
 
 ```html
 <svg height="100">
