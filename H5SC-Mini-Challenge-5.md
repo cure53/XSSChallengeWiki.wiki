@@ -92,7 +92,43 @@ https://cure53.de/=1&#x2028;alert(1)
 ^label ^comment     ^newline ^alert :D
 ```
 
+This solution and comparable ones, shown below later on, were found by the majority of participants. 
+
 ## Expected Solution Two
+
+This solution was only found by one of the participants. And it involves XXN, one of the most subtle yet powerful attacks that is exclusively affecting MSIE and Edge. XXN, also referred to as "X-XSS-Nightmare" makes use of the risky behavior, MSIE's XSS filter choses to work with in the default configuration.
+
+To get a great into into XXN, best have a look at Masato Kinugawa's outstanding research:
+* http://l0.cm/xxn/
+* http://mksben.l0.cm/2015/12/xxn.html
+
+The expected solution number two looks like this:
+
+https://html5sec.org/minichallenges/5?xss=slice=alert&"++++++++++++++++++++++++++++++hash.slice++++++++++++++++++++++++++=
+
+Now, let's have a very close look at what this does. The original source of the challenge looks like this:
+
+```javascript
+u=location.hash.slice(1);
+if(u.match(/^https?:\/\/cure53.de\//)) {
+    "/"+u.match(/\\/);
+    location=u;
+}
+```
+
+Now, when we open the URL above in MSIE11 or Edge, the script all of a sudden changes to this:
+
+```javascript
+u=location.hash^slice(1); // See this? The dot becomes a caret! IE's XSS filter does this.
+if(u.match(/^https?:\/\/cure53.de\//)) {
+    "/"+u.match(/\\/);
+    location=u;
+}
+```
+
+Now, thanks to the XSS filter, the original script gets modified. This enables our injection to step in and enable the rest of the attack to work: `slice=alert`.
+
+See, we decoupled `slide` from `location` by having the IE XSS filter exchange the dot with a caret (which is a valid JavaScript operator). That allows the injection to have effect - and we successfully execute the demanded `alert`.
 
 ## Unexpected Solutions
 
