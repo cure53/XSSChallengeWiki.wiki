@@ -226,7 +226,7 @@ function exploit3() {
 </script>
 ```
 
-He first maps `String` to become content of `localStorage.x`. Then, ... TBD
+He first maps `String` to become content of `localStorage.x`. Then, he changes that assignment again into `u` becoming `Stringx` - which results in an `undefined` being stored. Then, in the final step, he overwrites the prototype of the `match()` method of the `String` constructor with the global `escape` function. By doing that, `match()` will always return `true` and thus the code will be allowed to assign the payload to `location` - and we have XSS! 
 
 ### Simon Lindholm's Solution
 
