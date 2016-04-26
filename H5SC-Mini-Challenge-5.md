@@ -92,7 +92,7 @@ https://cure53.de/=1&#x2028;alert(1)
 ^label ^comment     ^LS     ^alert :D
 ```
 
-This solution and comparable ones, shown below later on, were found by the majority of participants. 
+This solution and comparable ones, shown below later on, were found by the majority of participants. Some of them directed the data to `match` against into an `eval`, others made the `match` always return true - and went for the `location` assignment. So, technically two solutions hidden in one. 
 
 Here is a list of solutions, that use the same technique in a much more elegant way:
 
