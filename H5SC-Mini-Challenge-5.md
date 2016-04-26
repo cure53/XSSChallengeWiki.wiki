@@ -226,11 +226,11 @@ function exploit3() {
 </script>
 ```
 
-He first maps `String` to become content of `localStorage.x`. Then, he changes that assignment again into `u` becoming `Stringx` - which results in an `undefined` being stored. Then, in the final step, he overwrites the prototype of the `match()` method of the `String` constructor with the global `escape` function. By doing that, `match()` will always return `true` and thus the code will be allowed to assign the payload to `location` - and we have XSS! 
+Michał essentially maps `String` to become content of `localStorage.x`. In the final step, he overwrites the prototype of the `match()` method of the `String` constructor with the global `escape` function. By doing that, `match()` will always return `true` and thus the code will be allowed to assign the payload to `location` - and we have XSS! Meta-programming at its best.
 
 ### Simon Lindholm's Solution
 
-Simon also TBD
+Simon also maps his way through our DOM to finally get and assignment working that is capable of executing JavaScript code from a string.
 
 ```html
 <input type="button" onclick="u =
@@ -238,6 +238,8 @@ Simon also TBD
 v = u + 'javascript:alert(1)'; w = window.open(u + 'String');
 setTimeout('w.location = v', 1000);" value="click me!">
 ```
+
+The technique applied here is similar, only that the `match()` method of the `String.prototype` is this time not overwritten with `escape` but another function our heavily restricted alphabet of characters allows: `isNaN`. That function, fed with a string of course returns true, simulates the successful `match` and opens the gate for the `location` assignment. Case closed :D
 
 ## Solvers
 
