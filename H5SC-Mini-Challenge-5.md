@@ -1,6 +1,6 @@
 # H5SC Mini-Challenge 5
 
-This Min-Challenge was created with two things in mind: ECMA Script 6 Symbols and XXN attacks. Both are highly interesting, especially with complex JavaScript-heavy applications in mind - but similarly, require a couple of stars to be aligned the right way. 
+This Mini-Challenge was created with two things in mind: ECMA Script 6 Symbols and XXN attacks. Both are highly interesting, especially with complex JavaScript-heavy applications in mind - but similarly, require a couple of stars to be aligned the right way to be useful for exploitation. 
 
 ## Source Code
 
@@ -61,7 +61,7 @@ As you can see, the challenge here is, that we do have an injection but it is he
 
 ## Expected Solution One
 
-The first expected solution, basically the idea the challenge was born around was the use of ECMA Script 6 Symbols. Symbols are a very powerful feature but don't receive too much attention in the XSS community. Maybe because they are quite crude in their goals, overly specific - and yet another multi-tool hidden behind one single feature.
+The first expected solution, basically the idea the challenge was born around was the use of ECMA Script 6 Symbols. Symbols are a very powerful feature but don't receive too much attention in the XSS community. Maybe because they are quite crude in their goals, overly specific sometimes - and yet another multi-tool hidden behind one single feature.
 
 Mozilla's MDN has a great write-up about symbols, other websites have goo info too:
  * https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol
@@ -85,7 +85,7 @@ The following code would be injected into the page:
 RegExp.prototype[Symbol.match]=eval
 ```
 
-This code would turn the `Regex.match()` into an actual `eval`. By then matching the following string, the `eval` would receive first a label called `http:` and then, in the next line, a value that is `alert(1)`. Done - challenge solved :)
+This code would turn the `Regex.match()` into an actual `eval`. By then matching the following string, the `eval` would receive first a label called `http:` and then, in the next line, a value that is `alert(1)`. Done - challenge solved (and as usual, the model solution was more complicated than necessary) :)
 
 ```
 https://cure53.de/=1&#x2028;alert(1)
@@ -94,7 +94,7 @@ https://cure53.de/=1&#x2028;alert(1)
 
 This solution and comparable ones, shown below later on, were found by the majority of participants. 
 
-Here is a list of solutions, that use the same technique:
+Here is a list of solutions, that use the same technique in a much more elegant way:
 
 * https://html5sec.org/minichallenges/5?xss=RegExp.prototype%5BSymbol.match%5D=escape#javascript:alert(1)
 * https://html5sec.org/minichallenges/5?xss=RegExp.prototype[Symbol.match]%3dRegExp.prototype[Symbol.replace]#javascript:alert(1)
@@ -133,9 +133,9 @@ if(u.match(/^https?:\/\/cure53.de\//)) {
 }
 ```
 
-Now, thanks to the XSS filter, the original script gets modified. This enables our injection to step in and enable the rest of the attack to work: `slice=alert`.
+Now, thanks to the XSS filter, the original script gets modified. This enables our injection to step in and enable the rest of the attack to work: `slice=alert`. Read Masato's slides to find out what *exactly* is going on here.
 
-See, we decoupled `slide` from `location` by having the IE XSS filter exchange the dot with a caret (which is a valid JavaScript operator). That allows the injection to have effect - and we successfully execute the demanded `alert`.
+So, we decoupled `slide` from `location` by having the IE XSS filter exchange the dot with a caret (which is a valid JavaScript operator). That allows the injection to have effect - and we successfully execute the demanded `alert`.
 
 ## Unexpected Solutions
 
@@ -172,11 +172,11 @@ step();
 </script>
 ```
 
-Figured it out? No? He makes use of the good old `onerror=eval; throw 'alert(1)'` trick. Only that is not that easy to exploit anymore. So first, he overwrites `onerror` with `eval`, then he creates a reference to `Uncaught` so it's not undefined and then he adds `+alert(1)` to the mix. The result is Chrome (and other browsers but not Firefox) throwing an error, the error is being handled by `eval`, and `eval` received the string `Uncaught +alert(1)`. Done.
+Figured it out? No? He makes use of the good old `onerror=alert; throw 1` trick. Only that is not that easy to exploit in our context. So first, he overwrites `onerror` with `eval`, then he creates a reference to `Uncaught` so it's not undefined and then he adds `+alert(1)` to the mix. The result is Chrome (and other browsers - but not Firefox, see for yourself why that is) throwing an error, the error is being handled by `eval`, and `eval` received the string `Uncaught +alert(1)`. Done.
 
 ### Pepe Vila & aerøx' Solution
 
-This one is using a similar technique to overwrite things, yet we're not dealing with any manipulated error handlers - but rather a slight modification of the variables used in the challenge code:
+This one is using a similar technique to overwrite things, yet we're not dealing with any manipulated error handlers - but rather a slight modification of the variables used in the challenge code alongside fiddling with `window` via `this`:
 
 ```html
 <script>
@@ -233,7 +233,9 @@ function exploit3() {
 </script>
 ```
 
-Michał essentially maps `String` to become content of `localStorage.x`. In the final step, he overwrites the prototype of the `match()` method of the `String` constructor with the global `escape` function. By doing that, `match()` will always return `true` and thus the code will be allowed to assign the payload to `location` - and we have XSS! Meta-programming at its best.
+Michał essentially maps `String` to become content of `localStorage.x`. In the final step, he overwrites the prototype of the `match()` method of the `String` constructor with the global `escape` function. 
+
+By doing that, `match()` will always return `true` and thus the code will be allowed to assign the payload to `location` - and we have XSS! Meta-programming at its best.
 
 ### Simon Lindholm's Solution
 
@@ -246,7 +248,9 @@ v = u + 'javascript:alert(1)'; w = window.open(u + 'String');
 setTimeout('w.location = v', 1000);" value="click me!">
 ```
 
-The technique applied here is similar, only that the `match()` method of the `String.prototype` is this time not overwritten with `escape` but another function our heavily restricted alphabet of characters allows: `isNaN`. That function, fed with a string of course returns true, simulates the successful `match` and opens the gate for the `location` assignment. Case closed :D
+The technique applied here is similar, only that the `match()` method of the `String.prototype` is this time not overwritten with `escape` but another function our heavily restricted alphabet of characters allows: `isNaN`. 
+
+That function, fed with a string of course returns true, simulates the successful `match` and opens the gate for the `location` assignment. Case closed :D
 
 ## Solvers
 
