@@ -89,7 +89,7 @@ This code would turn the `Regex.match()` into an actual `eval`. By then matching
 
 ```
 https://cure53.de/=1&#x2028;alert(1)
-^label ^comment     ^newline ^alert :D
+^label ^comment     ^LS     ^alert :D
 ```
 
 This solution and comparable ones, shown below later on, were found by the majority of participants. 
@@ -132,7 +132,23 @@ See, we decoupled `slide` from `location` by having the IE XSS filter exchange t
 
 ## Unexpected Solutions
 
+Now, what would a proper XSS challenge be without any unexpected solutions :) We received several ones and every single one was outstanding and mind-blowing! Here we go:
+
+### Tamás Hegedűs' Solution
+
+### Pepe Vila & aerøx' Solution
+
+### Michał Bentkowski's Solution
+
+### Simon Lindholm's Solution
+
 ## Solvers
 
-1. @xrekkusu 10 chars 
+1. Gábor Molnár, who found both possible solutions (confirmed on 18th of April 2016, 2pm)
+1. A gentleman going by the name phiber, one of two solutions (confirmed on 20th of April 2016, 4pm)
+1. David Júlio, who found one of two solutions (confirmed on 21st of April 2016, 11am)
+1. Tamás Hegedűs with an incredible and complex unexpected solution, wow! (confirmed on 23rd of April, 9pm)
+1. Pepe Vila & aerøx, who found two solutions, one being unexpected! (confirmed on 25th of April 2016, 2pm)
+1. Michał Bentkowski with two solutions, one of them completely unexpected! (confirmed on 26th of April 2016, 10am)
+1. Simon Lindholm, with one expected and one unexpected solution :D (confirmed on 26th of April 2016, 10am)
 
