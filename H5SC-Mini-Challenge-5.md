@@ -98,7 +98,7 @@ This solution and comparable ones, shown below later on, were found by the major
 
 This solution was only found by one of the participants. And it involves XXN, one of the most subtle yet powerful attacks that is exclusively affecting MSIE and Edge. XXN, also referred to as "X-XSS-Nightmare" makes use of the risky behavior, MSIE's XSS filter choses to work with in the default configuration.
 
-To get a great into into XXN, best have a look at Masato Kinugawa's outstanding research:
+To get a great introduction into XXN, best have a look at Masato Kinugawa's outstanding research:
 * http://l0.cm/xxn/
 * http://mksben.l0.cm/2015/12/xxn.html
 
@@ -169,6 +169,8 @@ Figured it out? No? He makes use of the good old `onerror=eval; throw 'alert(1)'
 
 ### Pepe Vila & aerøx' Solution
 
+This one is using a similar technique to overwrite things, yet we're not dealing with any manipulated error handlers - but rather a slight modification of the variables used in the challenge code:
+
 ```html
 <script>
 function foo() {
@@ -186,8 +188,11 @@ function foo() {
 </script>
 <a onclick="foo()"><h1>FREE VIAGRA! --&gt;Click&lt;--</h1></a>
 ```
+First, `b` (or whatever character is not blocked by our nasty regex) is set to be `location` by grabbing what is left from the slice operation. Then, `u` is being set to a JavaScript URI. And finally, the whole thing is mapped to `this[b]` which is location - meaning `this[b]=this[u]` or `location='javascript:alert(1)'`. Sweet :D
 
 ### Michał Bentkowski's Solution
+
+Similar to the other submissions, Michał maps his way through our DOM to finally get and assignment working that is capable of executing JavaScript code from a string.
 
 ```html
 <big><a href="javascript:exploit()">Click here for the magic.</a></big>
@@ -218,11 +223,14 @@ function exploit3() {
 'javascript:alert(1)');
    win.location = newURL;
 }
-
 </script>
 ```
 
+He first maps `String` to become content of `localStorage.x`. Then, ... TBD
+
 ### Simon Lindholm's Solution
+
+Simon also TBD
 
 ```html
 <input type="button" onclick="u =
