@@ -563,12 +563,6 @@ Same story with `alert(1)in"test"`:
 TypeError: Cannot use 'in' operator to search for 'undefined' in test
 ```
 
-Actually, what we can do is connect`alert(1)`and`"."`, so you can use any operator like `*`(in math)
-the vector can be shorter.
-```javascript
-"(prompt(1))*"
-```
-
 » [Top](#index)
 
 ## [Level 12]
