@@ -143,14 +143,14 @@ file with a XSS and to wait for the local opening of the file.
 ```
 
 Unfortunately, the filename is ignored on X-domain requests, so the browser
-will save the file as "secret.php" which should not be openned by the browser,
+will save the file as "secret.php" which should not be opened by the browser,
 right? Well, here comes the interesting part.
 
 What @BugRoast did was to abuse the following error in my server which allows
 overwriting the path: http://demo.vwzq.net/php/secret.php/foo.html.
 With this trick, which also reminds me to @OrenHafif's Reflected File Download,
 he was able to force Chrome to downloading the JSON file like an HTML file
-containing an <script> element.
+containing an `<script>` element.
 
 However, this is only true for Chrome on Windows and Linux, but not on OSX. On
 OSX, Chrome seems to use the "Content-Type" instead of the URL extension, which
