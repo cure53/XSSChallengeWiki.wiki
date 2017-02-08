@@ -18,6 +18,7 @@
 * [XSSMas Challenge '13](https://github.com/cure53/xss-challenge-wiki/wiki/Cure53-X-Mas-Challenge-'13)
 * [XSSMas Challenge '14](https://github.com/cure53/xss-challenge-wiki/wiki/XSSMas-Challenge-2014)
 * [XSSMas Challenge '15](https://github.com/cure53/XSSChallengeWiki/wiki/XSSMas-Challenge-2015)
+* [XSSMas Challenge '16](https://github.com/cure53/XSSChallengeWiki/wiki/XSSMas-Challenge-2016)
 
 ## H5SC Mini-Challenges
 * [H5SC Mini-Challenge 4](https://github.com/cure53/xss-challenge-wiki/wiki/H5SC-Mini-Challenge-4)
