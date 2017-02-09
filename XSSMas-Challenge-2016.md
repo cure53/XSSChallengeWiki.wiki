@@ -82,7 +82,7 @@ As you can see from the code above, the model solution first leaks the token via
 
 ## Winners:
 
-Now, let us present to you the winners of the challenge. If they are unable to find and exploit a complex client-side bug, then probably no one can! Well, perhaps some others still can. But thy are not too many :)
+Now, let us present to you the winners of the challenge. If _they_ are unable to find and exploit a complex client-side bug, then probably no one can! Well, perhaps some others still can. But they are not too many :)
 
 * **@MaxPlancks** with an elegant 1496 bytes in total (the first one to solve).
 * **@BenHayak & @SecurityMB** with breathtaking 502 bytes in total (the shortest solution)
