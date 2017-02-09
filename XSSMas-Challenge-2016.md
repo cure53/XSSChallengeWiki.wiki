@@ -238,7 +238,7 @@ Now for the hidden parameter: it was pretty straightforwardly contained as a com
 
 Remember the Santa SWF file? When you decompile it, you can see it is vulnerable to Some Origin Method Execution (SOME). However, SOME itself is not enough to make it as arguments are not controllable. That’s why the page imports _Prototype.js_. There is a method [`String#evalScripts`](http://api.prototypejs.org/language/String/prototype/evalScripts/) which evaluates the contents of any inline _<script>_ block present in the string. The way it works is to parse a string, extract the JavaScript codes and eval them. Coincidentally, the `script-src` directive has _unsafe-eval_.
 
-So there you had it and could place your payload in the URL hash, then use SOME to execute `location.hash.evalScript()` - and BOOM!
+So there you had it and could place your payload in the URL hash, then use SOME to execute `location.hash.evalScripts()` - and BOOM!
 
 ## Challenge Sources:
 Below are the relevant parts of the sources we used for the challenge, sorted by domain. 
