@@ -1,6 +1,6 @@
 ## XSS Challenge Wiki 
 * [Index](https://github.com/cure53/xss-challenge-wiki/wiki)
-* [Older Challenges and Write Ups] (https://github.com/cure53/xss-challenge-wiki/wiki/Older-Challenges-and-Write-Ups)
+* [Older Challenges and Write Ups](https://github.com/cure53/xss-challenge-wiki/wiki/Older-Challenges-and-Write-Ups)
 
 ## Prompt.ml
 * [Prompt.ml](https://github.com/cure53/xss-challenge-wiki/wiki/prompt.ml) The prompt(1) Challenge
