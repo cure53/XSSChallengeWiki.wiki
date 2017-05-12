@@ -452,7 +452,7 @@ if($_GET['token'] === session_id() && strpos($_SERVER['HTTP_REFERER'], '/index2.
 	    'onpause',
 	    'onplay',
 	    'onplaying',
-	    'oppopstate',
+	    'onpopstate',
 	    'onprogress',
 	    'onpropertychange',
 	    'onload',
