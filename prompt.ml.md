@@ -968,7 +968,7 @@ Oh, no - another code-puzzle, where we have to wiggle our payload around an exis
 function escape(input) {
     // Christmas special edition!
     // Ho ho ho these characters are in Santa's naughty list
-    input = input.replace(/[!*`]/g, '');
+    input = input.replace(/[!=*`]/g, '');
     // pass in your wishes like pets#toys#half-life3...
     var segments = input.split('#');
 
