@@ -21,6 +21,7 @@
 * [XSSMas Challenge '16](https://github.com/cure53/XSSChallengeWiki/wiki/XSSMas-Challenge-2016)
 
 ## H5SC Mini-Challenges
+* [H5SC Mini-Challenge 3](https://github.com/cure53/XSSChallengeWiki/wiki/H5SC-Minichallenge-3:-%22Sh*t,-it%27s-CSP!%22)
 * [H5SC Mini-Challenge 4](https://github.com/cure53/xss-challenge-wiki/wiki/H5SC-Mini-Challenge-4)
 * [H5SC Mini-Challenge 5](https://github.com/cure53/XSSChallengeWiki/wiki/H5SC-Mini-Challenge-5)
 
