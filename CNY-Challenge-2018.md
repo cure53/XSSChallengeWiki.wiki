@@ -51,7 +51,7 @@ To bypass the check, we can observe that using `file[]` instead of `file` as the
 
 With this discovery, it is possible to bypass the check by making the output a JSON object with an array string as its prototype. Because the check calls `RegExp.prototype.test` which coerces the input to string, we can use something like `({__proto__:['foobar']})+''` and the array's `toString` will be called instead, which then returns our defined string. 
 
-The next step is to figure out that jQuery's `ajax()` function's `dataType` parameter accepts `script` which indicates the fetched content to be execute as JavaScript, which in other words means XSS if we can influence the fetched content's type. 
+The next step is to figure out that jQuery's `ajax()` function's `dataType` parameter accepts `script` which indicates the fetched content to be execute as JavaScript, which in other words means XSS if we can influence the fetched content. 
 
 Still, the CSP makes it impossible to fetch a foreign page and the _roosterbooster_ subdomain does not have any other pages that reflect inputs. But how about using the challenge page *itself*? RPO anyone?
 
