@@ -104,7 +104,7 @@ In other words, we can execute arbitrary JavaScript and finally get hands on the
 If the script source text is an empty string like `<script id="welcomeMsg"></script>`, it's marked as non-"parser-inserted". This behavior is based on the following [HTML specification peculiarity](https://html.spec.whatwg.org/multipage/scripting.html#script-processing-model):
 
 > 2. If the element has its "parser-inserted" flag set, then set was-parser-inserted to true and unset the element's "parser-inserted" flag. Otherwise, set was-parser-inserted to false.
-[...]
+
 > 5. If the element has no src attribute, and source text is the empty string, then return. The script is not executed.
 
 The "parser-inserted" flag is removed by the condition "2" and the non-"parser-inserted" state is held by the condition "5". 
