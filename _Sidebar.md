@@ -19,6 +19,7 @@
 * [XSSMas Challenge '14](https://github.com/cure53/xss-challenge-wiki/wiki/XSSMas-Challenge-2014)
 * [XSSMas Challenge '15](https://github.com/cure53/XSSChallengeWiki/wiki/XSSMas-Challenge-2015)
 * [XSSMas Challenge '16](https://github.com/cure53/XSSChallengeWiki/wiki/XSSMas-Challenge-2016)
+* [CNY Challenge '18](https://github.com/cure53/XSSChallengeWiki/wiki/CNY-Challenge-2018)
 
 ## H5SC Mini-Challenges
 * [H5SC Mini-Challenge 3](https://github.com/cure53/XSSChallengeWiki/wiki/H5SC-Minichallenge-3:-%22Sh*t,-it%27s-CSP!%22)
