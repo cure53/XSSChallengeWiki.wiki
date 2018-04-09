@@ -119,8 +119,8 @@ So, that is all you need to do to solve the challenge. WASN'T THAT HARD WASN'T I
 
 Now, let us present to you the winners of the challenge. If _they_ are unable to find and exploit a complex client-side bug, then probably no one can! Well, perhaps some others still can. But they are not too many :)
 
-* **@BenHayak** with an elegant 1496 bytes in total (the first one to solve).
-* **@SecurityMB** with breathtaking 502 bytes in total (the shortest solution)
+* **@SecurityMB** with breathtaking 442 bytes in total (the first one to solve)
+* **@BenHayak** with an elegant 429 bytes in total (the shortest solution)
 
 ## Relevant/Winning Vectors:
 
