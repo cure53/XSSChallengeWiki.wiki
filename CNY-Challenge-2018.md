@@ -23,7 +23,39 @@ url.pathname=%27\x2Findex.php\x2F.css%27;url.search=%27file[__proto__][]=\x2Fi%2
 ```
 As you can see, the trick to solve the challenge was to bypass three different security obstacles:
 
-TBD
+In the first level (https://henhouse.cure53.berlin), there seems to be some obfuscated JavaScript code. Deobfuscation reveals that it defines a proxy object, creates an inert close of the element, assigns everything there and then sanitizes the entire element. the result is then passed back to the original DOM. So for example, doing something like `secure.innerHTML = '<img src=x onerror=alert(1)>'` will not work because it's sanitized by DOMPurify. What about using getter? Well, the proxy forbids property to prevent DOM traversal, so you cannot use something like `secure.firstChild.innerHTML = '<img src=x onerror=alert(1)>'`. It however allows access the property `.element`, meaning we can just bypass the proxy with `secure.element.innerHTML = '<img src=x onerror=alert(1)>'`. Now, another problem is the page doesn't seem to accept any inputs. Maybe the hints help? `// no attacks here, henhouse is guarded! ref. exjj0rbjcmg76xbjcmp20uv5f4g62vk441v62v3ncmg62wk541tp2tk544` Decoding it with Base32 shows that the inputs are `key` and `value`. The injection of `key` follows the word `secure` and the input of `value` cannot break out of the string delimiter so there's no trickery to directly inject abitrary JavaScript code. Anyway, since we know how to bypass the proxy protection, it's easy peasy to inject what we have so far.
+
+The second level (https://roosterbooster.cure53.berlin) is yet another seemingly impossible challenge. First of all, there is a RegExp which checks if the path to be loaded with jQuery's `ajax()` function is on same origin. And even if we could bypass that, we still wouldn't achieve much because the CSP settings on the page prevents requesting resources from other places: `default-src 'self' 'unsafe-eval' 'unsafe-inline'`. To bypass the check, we can observe that using `file[]` instead of `file` as the parameter name makes the output an array, and if we use something like `file[key]`, the output will be a JSON object. With this discovery, it is possible to bypass the check by making the output a JSON object with an array string as its prototype. Because the check calls `RegExp.prototype.test` which cocerces the input to string, we can use something like `({__proto__:['foobar']})+''` and the array's toString will be called instead which returns our defined string. The next step is to figure out jQuery's `ajax()` function's `dataType` parameter accepts `script` which indicates the fetched content to be execute as JavaScript, which in another word means XSS if we can influence the fetched content. Still, the CSP makes it impossible to fetch a foreign page and the `roosterbooster` subdomain does not have any other pages that reflect inputs. How about using the challenge page *itself*? We could use the `Range` header via the `headers` attribute and make the server returns only the desired output and strips out HTML junks that makes the "script" a syntax error. Unfortunately, the server rejects the presence of any `Range` related headers in the request. Are we out of idea? In Chrome, if a page is cached and a request with the `Range` header is issued, the request will not go to the server but instead Chrome will simluate the response. This essentially circumvents that facts that the server does not support the `Range` header. The only missing piece is to make the page cachable which it isn't by default. The CDN the challenge is using, CloudFlare, by default caches a resource by certain content extensions (https://support.cloudflare.com/hc/en-us/articles/200172516-What-file-extensions-does-CloudFlare-cache-for-static-content-). That means, the URL /index.php/foo.css will be cachable and we can use it as a script!
+
+The third level (https://goldenegg.cure53.berlin) is yet another CSP related challenge. There is a simple reflected XSS but due to strict CSP, executing arbitrary JavaScript is not trivial: `Content-Security-Policy: default-src 'none'; script-src 'nonce-GOLDEN_EGG_06e633d8735b29100768e7153881d704' 'strict-dynamic'; style-src 'nonce-GOLDEN_EGG_06e633d8735b29100768e7153881d704'; font-src fonts.gstatic.com;`. The page merges the template string and a Cookie string named "user" and writes it to the element of ID `welcomeMsg` via innerHTML:
+```js
+document.addEventListener("DOMContentLoaded", function(event) {
+  var template = document.getElementById('template').textContent;
+  var username = getCookie('user') || 'guest';
+  username = escapeHTML(username);
+  template = template.replace('{{user}}', username);
+  welcomeMsg.innerHTML = template;
+});
+```
+And the template string:
+```html
+<script id="template" type="text/template">
+Wow, {{user}}!
+</script>
+```
+
+We can add arbitrary Cookie by executing `document.cookie="user=payload;domain=cure53.berlin"` via stage 1 or 2's XSS. Fortunately, the injection point is just in front of an exisiting element if ID `welcomeMsg`. We can "disable" the element by putting an unclosed attribute like `<p x="` and make it dangled. Then, we inject our own `<script id="welcomeMsg"></script>` so that the template string is written there instead. Now, we try to execute the template string as JavaScript code through the empty script element. The template string has "Wow," string at the head. We can avoid `ReferenceError` by adding an element having "Wow" id like `<p id=Wow></p>`. After that, the injected Cookie string is executed as JavaScript code. In other words, we can execute arbitrary JavaScript and finally get the nonce string. Why could we bypass strict-dynamic? The CSP spec (https://www.w3.org/TR/CSP3/#strict-dynamic-usage) says the following:
+
+
+> Script requests which are triggered by non-"parser-inserted" script elements are allowed.
+
+If the script source text is empty string like `<script id="welcomeMsg"></script>`, it's marked as non-"parser-inserted". This behavior is based on the following HTML spec (https://html.spec.whatwg.org/multipage/scripting.html#script-processing-model):
+
+> 2. If the element has its "parser-inserted" flag set, then set was-parser-inserted to true and unset the element's "parser-inserted" flag. Otherwise, set was-parser-inserted to false.
+[...]
+5. If the element has no src attribute, and source text is the empty string, then return. The script is not executed.
+
+"parser-inserted" flag is removed by the condition "2" and the non-"parser-inserted" state is hold by the condition "5". In both of Chrome and Firefox, we can bypass strict-dynamic using this trick. According to Google's koto, this trick seems to be a spec bug in CSP strict-dynamic. It seems that originally it is intended not to be loaded. So, in the future, the browser behaviors and spec might be fixed. The bug has been filed here: https://bugs.chromium.org/p/chromium/issues/detail?id=816794
 
 ## Winners:
 
