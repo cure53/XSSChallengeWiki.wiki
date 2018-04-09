@@ -35,15 +35,26 @@ The injection of `key` follows the word `secure` and the input of `value` cannot
 
 The second level (https://roosterbooster.cure53.berlin) is yet another seemingly impossible challenge. First of all, there is a RegExp which checks if the path to be loaded with jQuery's `ajax()` function is on same origin. And even if we could bypass that, we still wouldn't achieve much because the CSP settings on the page prevents requesting resources from other places: `default-src 'self' 'unsafe-eval' 'unsafe-inline'`. 
 
-To bypass the check, we can observe that using `file[]` instead of `file` as the parameter name makes the output an array, and if we use something like `file[key]`, the output will be a JSON object. With this discovery, it is possible to bypass the check by making the output a JSON object with an array string as its prototype. Because the check calls `RegExp.prototype.test` which coerces the input to string, we can use something like `({__proto__:['foobar']})+''` and the array's `toString` will be called instead which returns our defined string. The next step is to figure out jQuery's `ajax()` function's `dataType` parameter accepts `script` which indicates the fetched content to be execute as JavaScript, which in another word means XSS if we can influence the fetched content. 
+To bypass the check, we can observe that using `file[]` instead of `file` as the parameter name makes the output an array, and if we use something like `file[key]`, the output will be a JSON object. With this discovery, it is possible to bypass the check by making the output a JSON object with an array string as its prototype. Because the check calls `RegExp.prototype.test` which coerces the input to string, we can use something like `({__proto__:['foobar']})+''` and the array's `toString` will be called instead which returns our defined string. 
 
-Still, the CSP makes it impossible to fetch a foreign page and the `roosterbooster` subdomain does not have any other pages that reflect inputs. How about using the challenge page *itself*? We could use the `Range` header via the `headers` attribute and make the server returns only the desired output and strips out HTML junks that makes the "script" a syntax error. Unfortunately, the server rejects the presence of any `Range` related headers in the request. Are we out of idea? In Chrome, if a page is cached and a request with the `Range` header is issued, the request will not go to the server but instead Chrome will simulate the response. 
+The next step is to figure out that jQuery's `ajax()` function's `dataType` parameter accepts `script` which indicates the fetched content to be execute as JavaScript, which in other words means XSS if we can influence the fetched content's type. 
 
-This essentially circumvents that facts that the server does not support the `Range` header. The only missing piece is to make the page "cacheable" which it isn't by default. The CDN the challenge is using, CloudFlare, by default caches a resource by certain content extensions (https://support.cloudflare.com/hc/en-us/articles/200172516-What-file-extensions-does-CloudFlare-cache-for-static-content-). That means, the URL /index.php/foo.css will be cacheable and we can use it as a script!
+Still, the CSP makes it impossible to fetch a foreign page and the `roosterbooster` subdomain does not have any other pages that reflect inputs. But how about using the challenge page *itself*? 
 
-The third level (https://goldenegg.cure53.berlin) is yet another CSP related challenge. There is a simple reflected XSS but due to strict CSP, executing arbitrary JavaScript is not trivial: `Content-Security-Policy: default-src 'none'; script-src 'nonce-GOLDEN_EGG_06e633d8735b29100768e7153881d704' 'strict-dynamic'; style-src 'nonce-GOLDEN_EGG_06e633d8735b29100768e7153881d704'; font-src fonts.gstatic.com;`. 
+We could use the `Range` header via the `headers` attribute and make the server returns only the desired output and strips out HTML junks that makes the "script" a syntax error. Unfortunately, the server rejects the presence of any `Range` related headers in the request. Are we out of ideas now? No. In Chrome, if a page is cached and a request with the `Range` header is issued, the request will not go to the server but instead Chrome will simulate the response (!). 
 
-The page merges the template string and a Cookie string named "user" and writes it to the element of ID `welcomeMsg` via innerHTML:
+This essentially circumvents that problem of the server not supporting the `Range` header. The only missing piece is now to make the page "cacheable" which it isn't by default. The CDN the challenge is using, CloudFlare, which by default caches a resource by certain [content extensions](https://support.cloudflare.com/hc/en-us/articles/200172516-What-file-extensions-does-CloudFlare-cache-for-static-content-). That means, the URL `/index.php/foo.css` will be cacheable and we can use it as a script! Bam!
+
+The third level (https://goldenegg.cure53.berlin) is yet another CSP related challenge. 
+
+There is a simple reflected XSS but due to strict CSP, executing arbitrary JavaScript is not trivial: 
+
+```
+Content-Security-Policy: default-src 'none'; script-src 'nonce-GOLDEN_EGG_06e633d8735b29100768e7153881d704' 'strict-dynamic'; style-src 'nonce-GOLDEN_EGG_06e633d8735b29100768e7153881d704'; font-src fonts.gstatic.com;
+``` 
+
+The page merges the template string and a Cookie string named "user" and writes it to the element of ID `welcomeMsg` via `innerHTML`:
+
 ```js
 document.addEventListener("DOMContentLoaded", function(event) {
   var template = document.getElementById('template').textContent;
@@ -53,7 +64,9 @@ document.addEventListener("DOMContentLoaded", function(event) {
   welcomeMsg.innerHTML = template;
 });
 ```
-And the template string:
+
+And the template string looks like this:
+
 ```html
 <script id="template" type="text/template">
 Wow, {{user}}!
@@ -421,6 +434,4 @@ Wow, {{user}}!
 
 ## Final Words:
 
-Thanks everyone again for joining the challenge and spending time with our seemingly unsolvable tasks. We hope everyone enjoyed it and learned a bit or two. We have already done our homework and paid the winners.
-
-TBD
+Thanks everyone again for joining the challenge and spending time with our seemingly unsolvable tasks. We hope everyone enjoyed it and learned a bit or two. We have already done our homework and paid the winners. And hopefully, hopefully we will have enough time to provide another challenge next year. Let's see :)
