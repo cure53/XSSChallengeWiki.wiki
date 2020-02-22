@@ -1,0 +1,1 @@
+<output onclick="alert(1)">X</output>
